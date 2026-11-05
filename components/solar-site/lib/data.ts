@@ -6,7 +6,6 @@ import {
   Wind,
   Mountain,
   Leaf,
-  Droplets,
   Database,
   Crop,
   Ruler,
@@ -180,12 +179,6 @@ export const EXCLUSION_FACTORS: Factor[] = [
     desc: "حماية البيئة الطبيعية وعدم التعارض مع المحميات المُعلنة أو رقعة الاستصلاح الزراعي.",
     weight: 10,
     tag: "مانع بيئي",
-  },
-  {
-    icon: Droplets,
-    title: "المجاري المائية والأودية",
-    desc: "الابتعاد عن مجاري السيول والأودية تفادياً لمخاطر الفيضانات المفاجئة على المحطات.",
-    tag: "مانع هيدرولوجي",
   },
 ];
 

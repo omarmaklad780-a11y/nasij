@@ -40,7 +40,7 @@ export default function Footer() {
               </p>
               <p className="mt-4 flex items-center gap-2 text-[12px] font-semibold text-sand-500">
                 <MapPin className="h-3.5 w-3.5 text-solar-400" />
-                نطاق الدراسة: محافظة الوادي الجديد والواحات — مصر
+                نطاق الدراسة: الصحراء الغربية  — مصر
               </p>
             </div>
 
