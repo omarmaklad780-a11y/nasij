@@ -92,7 +92,7 @@ export default function ModelBuilder() {
               onClick={() => setExpanded(true)}
             >
               <img
-                src="/images/modelbuilder-screenshot.png"
+                src="/images/model.jpeg"
                 alt="مخطط ModelBuilder الفعلي من ArcGIS Pro"
                 className="block h-auto w-full object-contain transition-transform duration-500 hover:scale-[1.015]"
                 loading="lazy"
@@ -161,7 +161,7 @@ export default function ModelBuilder() {
                 className="relative max-h-[92vh] w-full max-w-[95vw] overflow-auto rounded-3xl border border-white/[0.1] bg-white shadow-[0_60px_120px_rgba(0,0,0,0.7)]"
               >
                 <img
-                  src="/images/modelbuilder-screenshot.png"
+                  src="/images/model.jpeg"
                   alt="مخطط ModelBuilder بالحجم الكامل"
                   className="w-full"
                   draggable={false}
