@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import MapSection from "./components/MapSection";
 import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -14,15 +14,6 @@ import Comparison from "./components/Comparison";
 import ModelBuilder from "./components/ModelBuilder";
 import Team from "./components/Team";
 import Footer from "./components/Footer";
-
-const MapSection = dynamic(() => import("./components/MapSection"), {
-  ssr: false,
-  loading: () => (
-    <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sand-300" role="status">
-      جارٍ تحميل الخريطة التفاعلية...
-    </div>
-  ),
-});
 
 export default function App() {
   return (
