@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
 import { Reveal, SectionHeader } from "./Shared";
@@ -169,6 +169,12 @@ type Category = "all" | MapCard["category"];
    LIGHTBOX
 ───────────────────────────────────────────────────────────────── */
 function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -177,6 +183,7 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
       transition={{ duration: 0.25 }}
       className="fixed inset-0 z-[300] flex items-center justify-center bg-night-950/95 p-4 backdrop-blur-2xl"
       onClick={onClose}
+      role="presentation"
     >
       <motion.div
         initial={{ scale: 0.9, opacity: 0, y: 24 }}
@@ -184,6 +191,30 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
         exit={{ scale: 0.9, opacity: 0, y: 12 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            onClose();
+          }
+          if (event.key === "Tab") {
+            const focusableElements = event.currentTarget.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            );
+            const first = focusableElements[0];
+            const last = focusableElements[focusableElements.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`map-lightbox-title-${map.id}`}
+        tabIndex={-1}
         className="relative flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-night-900 shadow-[0_60px_120px_rgba(0,0,0,0.75)]"
         style={{ borderColor: map.color + "30" }}
       >
@@ -199,9 +230,12 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
             >
               {map.tag}
             </span>
-            <h3 className="font-display text-[17px] font-extrabold text-sand-100">{map.title}</h3>
+            <h3 id={`map-lightbox-title-${map.id}`} className="font-display text-[17px] font-extrabold text-sand-100">{map.title}</h3>
           </div>
           <button
+            type="button"
+            ref={closeButtonRef}
+            aria-label="إغلاق نافذة الخريطة"
             onClick={onClose}
             className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-sand-300 transition-all hover:border-solar-400/40 hover:text-solar-300"
           >
@@ -245,6 +279,15 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
 export default function MapsGallery() {
   const [lightbox, setLightbox] = useState<MapCard | null>(null);
   const [activeFilter, setActiveFilter] = useState<Category>("all");
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const openLightbox = useCallback((map: MapCard, trigger: HTMLElement) => {
+    lastTriggerRef.current = trigger;
+    setLightbox(map);
+  }, []);
+  const closeLightbox = useCallback(() => {
+    setLightbox(null);
+    requestAnimationFrame(() => lastTriggerRef.current?.focus());
+  }, []);
 
   const filtered =
     activeFilter === "all" ? MAPS : MAPS.filter((m) => m.category === activeFilter);
@@ -315,7 +358,17 @@ export default function MapsGallery() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setLightbox(map)}
+                role="button"
+                tabIndex={0}
+                aria-label={`فتح تفاصيل خريطة ${map.title}`}
+                aria-haspopup="dialog"
+                onClick={(event) => openLightbox(map, event.currentTarget)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openLightbox(map, event.currentTarget);
+                  }
+                }}
                 className={cn(
                   "group relative cursor-zoom-in overflow-hidden rounded-2xl border transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
                   /* final output card spans 2 cols */
@@ -419,7 +472,7 @@ export default function MapsGallery() {
 
       {/* ── lightbox ── */}
       <AnimatePresence>
-        {lightbox && <Lightbox map={lightbox} onClose={() => setLightbox(null)} />}
+        {lightbox && <Lightbox map={lightbox} onClose={closeLightbox} />}
       </AnimatePresence>
     </section>
   );

@@ -245,10 +245,23 @@ export default function Comparison() {
             >
               <div className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-gradient-to-b from-solar-200 via-solar-400 to-solar-600 shadow-[0_0_24px_rgba(251,191,36,0.65)]" />
               <button
-                aria-label="اسحب للمقارنة"
+                type="button"
+                role="slider"
+                aria-label="مقارنة صورة القمر الصناعي بخريطة الملاءمة"
+                aria-valuemin={8}
+                aria-valuemax={92}
+                aria-valuenow={Math.round(pos)}
+                aria-valuetext={`عرض النتيجة المعالجة ${Math.round(pos)} بالمئة`}
+                aria-orientation="horizontal"
                 onKeyDown={(e) => {
-                  if (e.key === "ArrowLeft") setPos((p) => Math.max(8, p - 3));
-                  if (e.key === "ArrowRight") setPos((p) => Math.min(92, p + 3));
+                  if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    setPos((p) => Math.max(8, p - 3));
+                  }
+                  if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    setPos((p) => Math.min(92, p + 3));
+                  }
                 }}
                 className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-solar-300 bg-night-950/90 text-solar-300 shadow-[0_0_36px_rgba(251,191,36,0.5)] backdrop-blur-md transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-solar-300"
               >
