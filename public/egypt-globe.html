@@ -115,7 +115,7 @@
     <section class="visual" aria-label="الكرة الأرضية مع تحديد موقع مصر">
       <div class="orbit" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
       <div class="globe-wrap">
-        <canvas id="imagery" class="earth-imagery" width="192" height="192" aria-hidden="true"></canvas>
+        <canvas id="imagery" class="earth-imagery" width="512" height="512" aria-hidden="true"></canvas>
         <svg id="globe" viewBox="0 0 660 660" role="img" aria-labelledby="globe-title globe-desc">
           <title id="globe-title">زوم إلى مصر والصحراء الغربية</title><desc id="globe-desc">تكبير متحرك من الكرة الأرضية إلى مصر، مع مصر باللون الأزرق والصحراء الغربية باللون العنابي.</desc>
           <defs>
@@ -243,25 +243,42 @@
     const loading = document.querySelector("#loading");
     const progressFill = document.querySelector("#progress-fill");
     const imageryCanvas = document.querySelector("#imagery");
-    const imageryContext = imageryCanvas.getContext("2d", { alpha: true });
-    const rasterSize = imageryCanvas.width;
-    const imageFrame = imageryContext.createImageData(rasterSize, rasterSize);
-    const sampleScale = 660 / rasterSize;
-    const imageSamples = [];
-    for (let y = 0; y < rasterSize; y += 1) {
-      for (let x = 0; x < rasterSize; x += 1) {
-        const viewX = (x + 0.5) * sampleScale;
-        const viewY = (y + 0.5) * sampleScale;
-        const dx = viewX - 330;
-        const dy = viewY - 330;
-        const distanceSquared = dx * dx + dy * dy;
-        if (distanceSquared <= 286 * 286) {
-          imageSamples.push({ viewX, viewY, distanceSquared, outputIndex: (y * rasterSize + x) * 4 });
+
+    function createRaster(size, canvas = document.createElement("canvas")) {
+      canvas.width = size;
+      canvas.height = size;
+      const context = canvas.getContext("2d", { alpha: true });
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = "high";
+      const frame = context.createImageData(size, size);
+      const sampleScale = 660 / size;
+      const sampleData = new Float32Array(size * size * 3);
+      const outputIndexes = new Uint32Array(size * size);
+      let sampleCount = 0;
+      for (let y = 0; y < size; y += 1) {
+        for (let x = 0; x < size; x += 1) {
+          const viewX = (x + 0.5) * sampleScale;
+          const viewY = (y + 0.5) * sampleScale;
+          const dx = viewX - 330;
+          const dy = viewY - 330;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared <= 286 * 286) {
+            const sampleOffset = sampleCount * 3;
+            sampleData[sampleOffset] = viewX;
+            sampleData[sampleOffset + 1] = viewY;
+            sampleData[sampleOffset + 2] = distanceSquared;
+            outputIndexes[sampleCount] = (y * size + x) * 4;
+            sampleCount += 1;
+          }
         }
       }
+      return { canvas, context, frame, sampleData, outputIndexes, sampleCount, size };
     }
+
+    const highRaster = createRaster(imageryCanvas.width, imageryCanvas);
+    const motionRaster = createRaster(192);
     const embeddedTiles = JSON.parse(document.querySelector("#esri-tiles").textContent);
-    const projection = geoOrthographic().translate([330, 330]).scale(155).clipAngle(90).precision(1.1).rotate([-31.15, -29.15, 0]);
+    const projection = geoOrthographic().translate([330, 330]).scale(155).clipAngle(90).precision(1.1).rotate([-31.15, 0, 0]);
     const path = geoPath(projection);
     let worldTexture;
     let egyptTexture;
@@ -306,13 +323,23 @@
       return (y * texture.width + x) * 4;
     }
 
-    function renderImagery(scale) {
-      const output = imageFrame.data;
+    let lastRenderedQuality = "";
+    let lastHighQualityScale = -1;
+
+    function renderImagery(scale, highQuality) {
+      const quality = highQuality ? "high" : "motion";
+      if (highQuality && lastRenderedQuality === quality && lastHighQualityScale === scale) return;
+      const raster = highQuality ? highRaster : motionRaster;
+      const output = raster.frame.data;
       output.fill(0);
       const localBlend = Math.max(0, Math.min(1, (scale - 280) / 420));
-      for (const sample of imageSamples) {
-        if (sample.distanceSquared > scale * scale) continue;
-        const coordinates = projection.invert([sample.viewX, sample.viewY]);
+      const scaleSquared = scale * scale;
+      for (let index = 0; index < raster.sampleCount; index += 1) {
+        const sampleOffset = index * 3;
+        const viewX = raster.sampleData[sampleOffset];
+        const viewY = raster.sampleData[sampleOffset + 1];
+        if (raster.sampleData[sampleOffset + 2] > scaleSquared) continue;
+        const coordinates = projection.invert([viewX, viewY]);
         if (!coordinates || !Number.isFinite(coordinates[0]) || !Number.isFinite(coordinates[1])) continue;
         const [longitude, latitude] = coordinates;
         const latitudeRadians = Math.max(-85.05112878, Math.min(85.05112878, latitude)) * Math.PI / 180;
@@ -321,7 +348,7 @@
         const worldIndex = textureIndex(worldTexture, normalizedX, normalizedY);
         if (worldIndex < 0) continue;
         const egyptIndex = textureIndex(egyptTexture, normalizedX, normalizedY);
-        const outputIndex = sample.outputIndex;
+        const outputIndex = raster.outputIndexes[index];
         if (egyptIndex >= 0 && localBlend > 0) {
           for (let channel = 0; channel < 3; channel += 1) {
             output[outputIndex + channel] = Math.round(
@@ -335,7 +362,13 @@
         }
         output[outputIndex + 3] = 255;
       }
-      imageryContext.putImageData(imageFrame, 0, 0);
+      raster.context.putImageData(raster.frame, 0, 0);
+      if (!highQuality) {
+        highRaster.context.clearRect(0, 0, highRaster.size, highRaster.size);
+        highRaster.context.drawImage(raster.canvas, 0, 0, highRaster.size, highRaster.size);
+      }
+      lastRenderedQuality = quality;
+      if (highQuality) lastHighQualityScale = scale;
     }
 
     const westernDesert = {
@@ -357,19 +390,21 @@
     let countryPaths = [];
     let egypt;
     let bordersData;
+    const initialHoldDuration = 1200;
+    const zoomInDuration = 7200;
+    const holdDuration = 2400;
+    const zoomOutDuration = 5200;
+    const cycleDuration = initialHoldDuration + zoomInDuration + holdDuration + zoomOutDuration;
+    const startScale = 155;
+    const endScale = 1050;
+    const targetLatitudeRadians = 29.15 * Math.PI / 180;
     let rotationFrame = 0;
     let running = false;
     let parentVisible = true;
     let userPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let started = false;
     let startedAt = 0;
-    let elapsedWhenPaused = userPaused ? 9600 : 0;
-    const zoomInDuration = 7200;
-    const holdDuration = 2400;
-    const zoomOutDuration = 5200;
-    const cycleDuration = zoomInDuration + holdDuration + zoomOutDuration;
-    const startScale = 155;
-    const endScale = 1050;
+    let elapsedWhenPaused = userPaused ? initialHoldDuration + zoomInDuration + holdDuration / 2 : 0;
 
     const easeInOut = (value) => value < .5
       ? 4 * value * value * value
@@ -389,18 +424,25 @@
 
     function draw(now) {
       const elapsed = (now - startedAt) % cycleDuration;
+      const animationElapsed = Math.max(0, elapsed - initialHoldDuration);
       let zoomProgress;
-      if (elapsed < zoomInDuration) {
-        zoomProgress = easeInOut(elapsed / zoomInDuration);
-      } else if (elapsed < zoomInDuration + holdDuration) {
+      if (elapsed < initialHoldDuration) {
+        zoomProgress = 0;
+      } else if (animationElapsed < zoomInDuration) {
+        zoomProgress = easeInOut(animationElapsed / zoomInDuration);
+      } else if (animationElapsed < zoomInDuration + holdDuration) {
         zoomProgress = 1;
       } else {
-        zoomProgress = 1 - easeInOut((elapsed - zoomInDuration - holdDuration) / zoomOutDuration);
+        zoomProgress = 1 - easeInOut((animationElapsed - zoomInDuration - holdDuration) / zoomOutDuration);
       }
 
       const scale = startScale + (endScale - startScale) * zoomProgress;
-      projection.scale(scale);
-      renderImagery(scale);
+      const translateY = 330 + Math.sin(targetLatitudeRadians) * scale * zoomProgress;
+      projection.translate([330, translateY]).scale(scale);
+      const highQuality = elapsed < initialHoldDuration || (
+        animationElapsed >= zoomInDuration && animationElapsed < zoomInDuration + holdDuration
+      );
+      renderImagery(scale, highQuality);
       sphere.setAttribute("d", path({ type: "Sphere" }));
       graticule.setAttribute("d", path(geoGraticule10()));
       countryPaths.forEach(({ node, data }) => node.setAttribute("d", path(data) || ""));
@@ -466,10 +508,10 @@
         countriesGroup.appendChild(node);
         return { node, data };
       });
-      loading.remove();
       started = true;
       startedAt = performance.now() - elapsedWhenPaused;
       draw(performance.now());
+      loading.remove();
       syncPlayback();
     } catch (error) {
       loading.textContent = copy.loadError;
