@@ -95,14 +95,31 @@ export default function Footer() {
 
         <Reveal delay={0.14} className="mt-12">
           <div className="grid gap-6 rounded-3xl border border-solar-400/15 bg-night-950/55 p-6 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.2fr] lg:items-center lg:p-8">
-            <div className="flex items-center gap-4">
-              <img
-                src="/images/arts-geomatics-emblem.png"
-                alt="شارة تعريفية لمشروع الجيومتكس بكلية الآداب، جامعة المنوفية"
-                className="h-16 w-16 shrink-0 rounded-2xl object-cover"
-                loading="lazy"
-              />
-              <div>
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-1.5">
+                <img
+                  src="/images/faculty-arts-logo.svg"
+                  alt="شعار كلية الآداب"
+                  className="h-11 w-11 rounded-xl border border-white/10 bg-white p-1.5 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src="/images/geomatics-department-logo.jpg"
+                  alt="شعار قسم الجيومتكس"
+                  className="h-11 w-11 rounded-xl border border-white/10 bg-white p-1 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src="/images/menoufia-university-logo.jpg"
+                  alt="شعار جامعة المنوفية"
+                  className="h-11 w-11 rounded-xl border border-white/10 bg-white p-1 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="min-w-0">
                 <p className="text-[10px] font-bold tracking-wide text-solar-300">قسم الجيومتكس</p>
                 <p className="mt-1 font-display text-[15px] font-extrabold text-sand-100">كلية الآداب</p>
                 <p className="mt-1 text-[12px] font-semibold text-sand-400">جامعة المنوفية</p>
@@ -118,7 +135,7 @@ export default function Footer() {
             <div className="border-t border-white/10 pt-5 sm:col-span-2 sm:border-t-0 sm:pt-0 lg:col-span-1 lg:border-s lg:ps-6">
               <p className="mb-2 text-[10px] font-bold tracking-wide text-solar-300">تحت إشراف</p>
               <p className="text-[13px] font-bold text-sand-100">المعيدة ياسمين فكري</p>
-              <p className="mt-1 text-[12px] leading-6 text-sand-400">الأستاذ الدكتور إسماعيل يوسف إسماعيل</p>
+              <p className="mt-1 text-[14px] font-bold leading-6 text-[#fffdf9]">الأستاذ الدكتور إسماعيل يوسف إسماعيل</p>
             </div>
           </div>
         </Reveal>

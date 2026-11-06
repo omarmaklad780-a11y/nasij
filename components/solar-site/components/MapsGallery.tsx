@@ -5,7 +5,7 @@ import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
 import { cn } from "../utils/cn";
 
 /* ─────────────────────────────────────────────────────────────────
-   MAPS DATA  — 12 real project maps
+   MAPS DATA  — 13 static project maps
 ───────────────────────────────────────────────────────────────── */
 interface MapCard {
   id: number;
@@ -152,6 +152,8 @@ const MAPS: MapCard[] = [
     src: BASE + encodeURIComponent("افضل المواقع لإنشاء محطات الطاقة الشمسية.jpg") + "?raw=true",
   },
 ];
+
+const PROJECT_MAP_COUNT = MAPS.length + 1; // 13 static maps plus the interactive map
 
 /* ─────────────────────────────────────────────────────────────────
    CATEGORY CONFIG
@@ -303,8 +305,8 @@ export default function MapsGallery() {
           index="٠٤"
           eyebrow="معرض الخرائط"
           title="خرائط المشروع"
-          accent="كاملةً بلا قص"
-          desc={`${MAPS.length} خريطة توثّق كل مرحلة من مراحل التحليل — من البيانات المدخلة إلى خريطة القرار النهائية.`}
+          accent="كاملةً "
+          desc={`${PROJECT_MAP_COUNT} خريطة توثّق كل مرحلة من مراحل التحليل — من البيانات المدخلة إلى خريطة القرار النهائية.`}
         />
 
         {/* ── filter tabs ── */}
@@ -375,7 +377,10 @@ export default function MapsGallery() {
                   /* final output card spans 2 cols */
                   map.id === 13 && "sm:col-span-2 xl:col-span-2"
                 )}
-                style={{ borderColor: map.color + "25" }}
+                style={{
+                  borderColor: map.color + "25",
+                  borderRadius: map.id === 13 ? "12px" : undefined,
+                }}
               >
                 {/* ── image — object-contain, full dims, no crop ── */}
                 <div
