@@ -177,6 +177,7 @@ const translations: Record<string, Partial<Record<Locale, string>>> = {
     zh: "探索西部沙漠中适宜性最高的地点，调整阈值、查看各区域数据，并切换卫星影像与底图。",
   },
   "خريطة تفاعلية للمواقع المقترحة لمحطات الطاقة الشمسية": { en: "Interactive map of proposed solar power plant sites", fr: "Carte interactive des sites proposés pour les centrales solaires", de: "Interaktive Karte vorgeschlagener Standorte für Solarkraftwerke", zh: "太阳能电站候选地点交互式地图" },
+  "مصر على الكرة الأرضية": { en: "Egypt on the globe", fr: "L’Égypte sur le globe", de: "Ägypten auf dem Globus", zh: "地球上的埃及" },
   "المقارنة التفاعلية": { en: "Interactive comparison", fr: "Comparaison interactive", de: "Interaktiver Vergleich", zh: "交互式对比" },
   "من الإشعاع إلى القرار:": { en: "From irradiation to decision:", fr: "Du rayonnement à la décision :", de: "Von der Einstrahlung zur Entscheidung:", zh: "从太阳辐射到选址决策：" },
   "مقارنة خرائط فعلية": { en: "comparing real maps", fr: "comparer des cartes réelles", de: "reale Karten vergleichen", zh: "真实地图对比" },

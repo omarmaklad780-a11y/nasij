@@ -8,6 +8,7 @@ import Marquee from "./components/Marquee";
 import Concept from "./components/Concept";
 import DataSources from "./components/DataSources";
 import Criteria from "./components/Criteria";
+import EgyptGlobe from "./components/EgyptGlobe";
 import StackedMaps from "./components/StackedMaps";
 import MapsGallery from "./components/MapsGallery";
 import Comparison from "./components/Comparison";
@@ -26,6 +27,7 @@ export default function App() {
         <Concept />
         <DataSources />
         <Criteria />
+        <EgyptGlobe />
         <StackedMaps />
         <MapsGallery />
         <MapSection />
