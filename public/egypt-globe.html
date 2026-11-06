@@ -261,7 +261,7 @@
       }
     }
     const embeddedTiles = JSON.parse(document.querySelector("#esri-tiles").textContent);
-    const projection = geoOrthographic().translate([330, 330]).scale(155).clipAngle(90).precision(1.1);
+    const projection = geoOrthographic().translate([330, 330]).scale(155).clipAngle(90).precision(1.1).rotate([-31.15, -29.15, 0]);
     const path = geoPath(projection);
     let worldTexture;
     let egyptTexture;
@@ -399,11 +399,7 @@
       }
 
       const scale = startScale + (endScale - startScale) * zoomProgress;
-      projection.scale(scale).rotate([
-        -8 - 22.8 * zoomProgress,
-        -12 - 15 * zoomProgress,
-        0
-      ]);
+      projection.scale(scale);
       renderImagery(scale);
       sphere.setAttribute("d", path({ type: "Sphere" }));
       graticule.setAttribute("d", path(geoGraticule10()));
