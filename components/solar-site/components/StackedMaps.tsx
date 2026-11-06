@@ -3,13 +3,13 @@ import {
   Satellite,
   Mountain,
   Route,
-  Sun,
   Layers,
   ChevronDown,
   Crosshair,
   BarChart3,
   ShieldCheck,
   Gauge,
+  Zap,
 } from "lucide-react";
 import { SectionHeader, Reveal, ShapefileWatermark } from "./Shared";
 
@@ -37,65 +37,9 @@ const CARDS: StackCard[] = [
   {
     id: 1,
     tag: "الخريطة ٠١",
-    tagEn: "Study Area",
-    title: "نطاق الدراسة",
-    titleAccent: "الصحراء الغربية",
-    desc: "تُحدّد هذه الخريطة الامتداد الجغرافي للتحليل في الصحراء الغربية بمصر، وتوفّر الحدود المرجعية التي تُقصّ عليها كل طبقات البيانات.",
-    stats: [
-      { label: "الدولة", value: "مصر" },
-      { label: "النطاق", value: "الصحراء الغربية" },
-      { label: "الاستخدام", value: "حدود التحليل" },
-      { label: "الأداة", value: "Extract by Mask" },
-    ],
-    icon: Satellite,
-    accentColor: "#60a5fa",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(منطقة الدراسة (الصحراء الغربية بجمهورية مصر العربية.jpg") + "?raw=true",
-    tools: ["Study Area", "Clip", "Extract by Mask"],
-  },
-  {
-    id: 2,
-    tag: "المعيار ٠٢",
-    tagEn: "Global Horizontal Irradiance",
-    title: "الإشعاع الشمسي",
-    titleAccent: "الأفقي (GHI)",
-    desc: "تعرض خريطة GHI متوسط الإشعاع الشمسي الأفقي السنوي، وهي المعيار الأعلى وزناً في التراكب الموزون لتحديد المواقع ذات المورد الشمسي الأفضل.",
-    weight: "40%",
-    stats: [
-      { label: "المصدر", value: "Global Solar Atlas" },
-      { label: "الدقة", value: "1 كم" },
-      { label: "وزن المعيار", value: "40%" },
-      { label: "نوع المعيار", value: "تفضيلي" },
-    ],
-    icon: Sun,
-    accentColor: "#fbbf24",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(GHI) لإشعاع الشمسي الأفقي الكلي للصحراء الغربية.jpg") + "?raw=true",
-    tools: ["GHI", "Reclassify", "Weighted Overlay"],
-  },
-  {
-    id: 3,
-    tag: "المعيار ٠٣",
-    tagEn: "Elevation & Slope",
-    title: "التضاريس",
-    titleAccent: "الارتفاع والانحدار",
-    desc: "تُشتق طبقتا الانحدار (Slope) والتوجّه (Aspect) من نموذج SRTM؛ وتُستبعد المنحدرات الأكبر من 8° لضمان استقرار مواقع المحطات.",
-    weight: "20%",
-    stats: [
-      { label: "المصدر", value: "NASA SRTM" },
-      { label: "الدقة المكانية", value: "30 م" },
-      { label: "عتبة الاستبعاد", value: "> 8°" },
-      { label: "الطبقات المشتقة", value: "Slope · Aspect" },
-    ],
-    icon: Mountain,
-    accentColor: "#fb923c",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(DEM) نموذج الارتفاع الرقمي للصحراء الغربية.jpg") + "?raw=true",
-    tools: ["DEM", "Slope", "Aspect", "Reclassify"],
-  },
-  {
-    id: 4,
-    tag: "المعيار ٠٤",
-    tagEn: "Land Cover",
-    title: "الغطاء الأرضي",
-    titleAccent: "والاستعمالات",
+    tagEn: "Land Use · ESA WorldCover",
+    title: "استعمالات",
+    titleAccent: "الأراضي",
     desc: "تصنيف ESA WorldCover لعام 2021 بدقة 10 م يوضح الاستعمالات القائمة، ويساعد على استبعاد الأراضي الزراعية والعمرانية والمناطق غير المناسبة.",
     weight: "10%",
     stats: [
@@ -104,24 +48,43 @@ const CARDS: StackCard[] = [
       { label: "سنة البيانات", value: "2021" },
       { label: "فئات التصنيف", value: "11 فئة" },
     ],
-    icon: Layers,
+    icon: Satellite,
     accentColor: "#34d399",
     bgImage: MAP_IMAGE_BASE + encodeURIComponent("(Land Cover) الغطاء الأرضي في الصحراء الغربية.jpg") + "?raw=true",
     tools: ["WorldCover", "Reclassify", "Set Null"],
   },
   {
-    id: 5,
-    tag: "المعيار ٠٥",
-    tagEn: "Road & Power Grid",
-    title: "الطرق والكهرباء",
-    titleAccent: "الوصول والربط",
-    desc: "توضح الشبكتان قرب المواقع من الطرق الرئيسية وخطوط الكهرباء عالية الجهد؛ وتُستخدم المسافات لتقدير سهولة الوصول اللوجستي وتكلفة الربط بالشبكة.",
-    weight: "30%",
+    id: 2,
+    tag: "الخريطة ٠٢",
+    tagEn: "Digital Elevation Model",
+    title: "نموذج الارتفاع الرقمي",
+    titleAccent: "(DEM)",
+    desc: "يعرض نموذج SRTM الارتفاعات بدقة 30 م، وتُشتق منه طبقتا الانحدار والتوجّه لتقييم ملاءمة التضاريس.",
+    weight: "20%",
     stats: [
-      { label: "وزن الطرق", value: "15%" },
-      { label: "وزن الكهرباء", value: "15%" },
+      { label: "المصدر", value: "NASA SRTM" },
+      { label: "الدقة المكانية", value: "30 م" },
+      { label: "الطبقات المشتقة", value: "Slope · Aspect" },
+      { label: "وزن التضاريس", value: "20%" },
+    ],
+    icon: Mountain,
+    accentColor: "#fb923c",
+    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(DEM) نموذج الارتفاع الرقمي للصحراء الغربية.jpg") + "?raw=true",
+    tools: ["DEM", "Slope", "Aspect", "Reclassify"],
+  },
+  {
+    id: 3,
+    tag: "المعيار ٠٣",
+    tagEn: "Road Network · OSM",
+    title: "شبكة الطرق",
+    titleAccent: "سهولة الوصول",
+    desc: "توضح شبكة الطرق الرئيسية والثانوية من OpenStreetMap، وتُستخدم المسافة الإقليدية لتقدير سهولة الوصول اللوجستي للمواقع.",
+    weight: "15%",
+    stats: [
       { label: "المصدر", value: "OpenStreetMap" },
-      { label: "الوزن المجمع", value: "30%" },
+      { label: "وزن المعيار", value: "15%" },
+      { label: "طريقة التحليل", value: "Euclidean Distance" },
+      { label: "نوع المعيار", value: "تفضيلي" },
     ],
     icon: Route,
     accentColor: "#4ade80",
@@ -129,38 +92,39 @@ const CARDS: StackCard[] = [
     tools: ["Buffer", "Euclidean Distance", "Reclassify"],
   },
   {
-    id: 6,
-    tag: "قيد ٠٦",
-    tagEn: "Exclusion Areas",
-    title: "مناطق الاستبعاد",
-    titleAccent: "الكثبان والمحميات",
-    desc: "تُستبعد الكثبان الرملية المتحركة والمحميات الطبيعية المحمية قانونياً من نطاق الترشيح، لحماية المنشآت والبيئات الحساسة.",
+    id: 4,
+    tag: "المعيار ٠٤",
+    tagEn: "Power Grid · OSM",
+    title: "شبكة الكهرباء",
+    titleAccent: "تكلفة الربط",
+    desc: "توضح خطوط الكهرباء عالية الجهد من OpenStreetMap، وتُستخدم المسافات لتقدير تكلفة ربط المحطة بالشبكة القومية.",
+    weight: "15%",
     stats: [
-      { label: "طبقات القيود", value: "كثبان · محميات" },
-      { label: "مصدر المحميات", value: "WDPA" },
-      { label: "طريقة المعالجة", value: "Buffer · Set Null" },
-      { label: "النتيجة", value: "مناطق مستبعدة" },
+      { label: "المصدر", value: "OpenStreetMap" },
+      { label: "وزن المعيار", value: "15%" },
+      { label: "الطبقة", value: "خطوط عالية الجهد" },
+      { label: "نوع المعيار", value: "تفضيلي" },
     ],
-    icon: ShieldCheck,
-    accentColor: "#f87171",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(WADPA) محميات طبيعية في الصحراء الغربية.jpg") + "?raw=true",
-    tools: ["WDPA", "Dune Buffer", "Set Null"],
+    icon: Zap,
+    accentColor: "#facc15",
+    bgImage: MAP_IMAGE_BASE + encodeURIComponent("شبكة الكهرباء في الصحراء الغربية.jpg") + "?raw=true",
+    tools: ["Power Grid", "Buffer", "Euclidean Distance", "Reclassify"],
   },
   {
-    id: 7,
-    tag: "النتيجة ٠٧",
+    id: 5,
+    tag: "النتيجة ٠٥",
     tagEn: "Final Weighted Overlay",
     title: "الملاءمة النهائية",
     titleAccent: "المواقع المرشحة",
-    desc: "تجمع خريطة Weighted_RC_A1 المعايير بعد إعادة تصنيفها ودمجها بالتراكب الموزون، لتعرض درجات الملاءمة من 1 إلى 5 والمواقع الستة المرشحة للمحطات.",
+    desc: "تجمع خريطة Weighted_RC_A1 المعايير بعد إعادة تصنيفها ودمجها بالتراكب الموزون، لتعرض درجات الملاءمة من 1 إلى 5 والمواقع الـ18 المرشحة للمحطات.",
     stats: [
       { label: "الناتج", value: "Weighted_RC_A1" },
       { label: "طريقة الدمج", value: "Weighted Overlay" },
       { label: "مقياس الملاءمة", value: "1–5" },
-      { label: "المواقع المرشحة", value: "6 مواقع" },
+      { label: "المواقع المرشحة", value: "18 موقعًا" },
     ],
     icon: Crosshair,
-    accentColor: "#facc15",
+    accentColor: "#34d399",
     bgImage: MAP_IMAGE_BASE + encodeURIComponent("افضل المواقع لإنشاء محطات الطاقة الشمسية.jpg") + "?raw=true",
     tools: ["Weighted Overlay", "Reclassify", "Extract by Mask"],
   },
@@ -284,13 +248,13 @@ function StickyCard({
         />
 
         {/* ── content ── */}
-        <div className="relative grid min-h-[460px] gap-6 px-6 py-10 sm:min-h-[500px] sm:px-10 md:grid-cols-[1.15fr_1fr] md:py-14 lg:min-h-[540px] lg:gap-12 lg:px-14">
+        <div         className="relative grid gap-4 px-4 py-6 sm:gap-5 sm:px-6 sm:py-8 md:min-h-[460px] md:grid-cols-[1.15fr_1fr] md:gap-8 md:px-8 md:py-10 lg:min-h-[520px] lg:gap-10 lg:px-12 lg:py-12">
           {/* map overview */}
           <div className="order-2 flex flex-col justify-center md:order-1">
             {/* tag pills */}
             <div className="mb-5 flex flex-wrap items-center gap-2.5">
               <span
-                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11.5px] font-bold"
+                className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10.5px] font-bold sm:px-4 sm:text-[11.5px]"
                 style={{
                   background: card.accentColor + "18",
                   color: card.accentColor,
@@ -321,7 +285,7 @@ function StickyCard({
               <Layers className="h-3.5 w-3.5 text-solar-400" aria-hidden="true" />
               نبذة عن الخريطة
             </div>
-            <p className="mt-2 max-w-xl text-[13.5px] leading-8 text-sand-300 sm:text-sm sm:leading-8">
+            <p className="mt-2 max-w-xl text-[13px] leading-6 text-sand-300 sm:text-sm sm:leading-8">
               {card.desc}
             </p>
 
@@ -347,6 +311,7 @@ function StickyCard({
                 alt={`معاينة ${card.title}`}
                 className="block aspect-[16/9] w-full rounded-xl object-contain"
                 loading="lazy"
+                decoding="async"
                 draggable={false}
               />
               <ShapefileWatermark />
@@ -355,7 +320,7 @@ function StickyCard({
               {card.stats.map((s, si) => (
                 <div
                   key={s.label}
-                  className="group/stat relative overflow-hidden rounded-2xl border border-white/[0.07] bg-night-950/50 p-4 backdrop-blur-xl transition-all duration-500 hover:border-white/[0.16]"
+                  className="group/stat relative overflow-hidden rounded-2xl border border-white/[0.07] bg-night-950/50 p-3 backdrop-blur-xl transition-all duration-500 hover:border-white/[0.16] sm:p-4"
                 >
                   {/* top accent pip */}
                   <div
@@ -420,7 +385,7 @@ function MapPaperStack({ onActiveChange }: { onActiveChange: (index: number) => 
   return (
     <div
       data-map-paper-stack="true"
-      className="relative flex flex-col gap-12 pb-32 pt-8 md:gap-16 md:pb-40"
+      className="relative flex flex-col gap-8 pb-20 pt-6 sm:gap-10 sm:pb-28 sm:pt-8 md:gap-16 md:pb-40"
     >
       {CARDS.map((card, index) => (
         <StickyCard
@@ -447,8 +412,8 @@ export default function StackedMaps() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/10 to-transparent" />
 
       {/* header */}
-      <div className="relative z-20 bg-night-950 pb-4 pt-24 md:pb-8 md:pt-36">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+      <div className="relative z-20 bg-night-950 pb-4 pt-16 sm:pt-20 md:pb-8 md:pt-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
           <SectionHeader
             index="٠٤"
             eyebrow="طبقات التحليل المكاني"

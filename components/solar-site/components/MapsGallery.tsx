@@ -4,7 +4,7 @@ import { X, ZoomIn } from "lucide-react";
 import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
 
 /* ─────────────────────────────────────────────────────────────────
-   MAPS DATA  — all sources; five are shown in the gallery
+   MAPS DATA  — 13 static project maps
 ───────────────────────────────────────────────────────────────── */
 interface MapCard {
   id: number;
@@ -152,10 +152,8 @@ const ALL_MAPS: MapCard[] = [
   },
 ];
 
-const MAPS: MapCard[] = [3, 2, 10, 11, 13]
-  .map((id) => ALL_MAPS.find((map) => map.id === id))
-  .filter((map): map is MapCard => map !== undefined);
-const PROJECT_MAP_COUNT = MAPS.length;
+const MAPS: MapCard[] = ALL_MAPS;
+const PROJECT_MAP_COUNT = MAPS.length + 1; // 13 gallery maps plus the interactive map
 
 /* ─────────────────────────────────────────────────────────────────
    CATEGORY CONFIG
@@ -314,7 +312,7 @@ export default function MapsGallery() {
           eyebrow="معرض الخرائط"
           title="خرائط المشروع"
           accent="كاملةً "
-          desc={`${PROJECT_MAP_COUNT} خرائط مختارة: استعمالات الأراضي وDEM والطرق والكهرباء والخريطة النهائية.`}
+          desc={`${PROJECT_MAP_COUNT} خريطة توثّق كل مرحلة من مراحل التحليل — من البيانات المدخلة إلى خريطة القرار النهائية.`}
         />
 
         {/* ── filter tabs ── */}
