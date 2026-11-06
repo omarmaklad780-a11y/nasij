@@ -2,10 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
 import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
-import { cn } from "../utils/cn";
 
 /* ─────────────────────────────────────────────────────────────────
-   MAPS DATA  — 13 static project maps
+   MAPS DATA  — all sources; five are shown in the gallery
 ───────────────────────────────────────────────────────────────── */
 interface MapCard {
   id: number;
@@ -20,7 +19,7 @@ interface MapCard {
 
 const BASE = "https://github.com/maklad01141874656-sudo/images/blob/main/";
 
-const MAPS: MapCard[] = [
+const ALL_MAPS: MapCard[] = [
   {
     id: 1,
     title: "منطقة الدراسة",
@@ -43,7 +42,7 @@ const MAPS: MapCard[] = [
   },
   {
     id: 3,
-    title: "الغطاء الأرضي (Land Cover)",
+    title: "استعمالات الأراضي",
     titleEn: "Land Cover — ESA WorldCover",
     desc: "تصنيف الغطاء الأرضي من ESA WorldCover 2021 بدقة 10م — يحدّد المناطق العمرانية والزراعية والمحميات المُستبعدة.",
     tag: "بيانات مدخلة · ESA",
@@ -153,7 +152,10 @@ const MAPS: MapCard[] = [
   },
 ];
 
-const PROJECT_MAP_COUNT = MAPS.length + 1; // 13 static maps plus the interactive map
+const MAPS: MapCard[] = [3, 2, 10, 11, 13]
+  .map((id) => ALL_MAPS.find((map) => map.id === id))
+  .filter((map): map is MapCard => map !== undefined);
+const PROJECT_MAP_COUNT = MAPS.length;
 
 /* ─────────────────────────────────────────────────────────────────
    CATEGORY CONFIG
@@ -166,6 +168,11 @@ const CAT_CONFIG = {
 } as const;
 
 type Category = "all" | MapCard["category"];
+
+const MAP_CATEGORIES: MapCard["category"][] = Array.from(
+  new Set(MAPS.map((map) => map.category))
+);
+const FILTER_CATEGORIES: Category[] = ["all", ...MAP_CATEGORIES];
 
 /* ─────────────────────────────────────────────────────────────────
    LIGHTBOX
@@ -183,7 +190,7 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[300] flex items-center justify-center bg-night-950/95 p-4 backdrop-blur-2xl"
+      className="fixed inset-0 z-[300] flex items-center justify-center bg-night-950/95 p-2 backdrop-blur-2xl sm:p-4"
       onClick={onClose}
       role="presentation"
     >
@@ -217,54 +224,55 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
         aria-modal="true"
         aria-labelledby={`map-lightbox-title-${map.id}`}
         tabIndex={-1}
-        className="relative flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-night-900 shadow-[0_60px_120px_rgba(0,0,0,0.75)]"
+        className="relative flex max-h-[calc(100dvh-1rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-night-900 shadow-[0_32px_64px_rgba(0,0,0,0.6)] sm:max-h-[95vh] sm:rounded-3xl sm:shadow-[0_60px_120px_rgba(0,0,0,0.75)]"
         style={{ borderColor: map.color + "30" }}
       >
         {/* top bar */}
         <div
-          className="flex shrink-0 items-center justify-between border-b px-6 py-4"
+          className="flex shrink-0 items-start justify-between gap-2 border-b px-3 py-3 sm:items-center sm:px-6 sm:py-4"
           style={{ borderColor: map.color + "20" }}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span
-              className="rounded-full px-3.5 py-1.5 text-[11px] font-bold"
+              className="shrink-0 rounded-full px-2 py-1 text-[9px] font-bold sm:px-3.5 sm:py-1.5 sm:text-[11px]"
               style={{ background: map.color + "20", color: map.color, border: `1px solid ${map.color}40` }}
             >
               {map.tag}
             </span>
-            <h3 id={`map-lightbox-title-${map.id}`} className="font-display text-[17px] font-extrabold text-sand-100">{map.title}</h3>
+            <h3 id={`map-lightbox-title-${map.id}`} className="line-clamp-2 min-w-0 font-display text-[13px] font-extrabold leading-5 text-sand-100 sm:text-[17px] sm:leading-normal">{map.title}</h3>
           </div>
           <button
             type="button"
             ref={closeButtonRef}
             aria-label="إغلاق نافذة الخريطة"
             onClick={onClose}
-            className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-sand-300 transition-all hover:border-solar-400/40 hover:text-solar-300"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-sand-300 transition-all hover:border-solar-400/40 hover:text-solar-300 sm:h-9 sm:w-9"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* image — object-contain, no crop */}
-        <div className="relative min-h-0 flex-1 overflow-hidden bg-night-950 p-2">
+        <div className="relative min-h-0 flex-1 overflow-hidden bg-night-950 p-1 sm:p-2">
           <img
             src={map.src}
             alt={map.title}
-            className="h-full max-h-[65vh] w-full object-contain"
+            className="h-full max-h-[58dvh] w-full object-contain sm:max-h-[65vh]"
             loading="lazy"
+            decoding="async"
           />
           <ShapefileWatermark />
         </div>
 
         {/* bottom info */}
         <div
-          className="shrink-0 border-t px-6 py-4"
+          className="shrink-0 border-t px-3 py-3 sm:px-6 sm:py-4"
           style={{ borderColor: map.color + "20", background: "#0a0e18" }}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="max-w-2xl text-[13px] leading-6 text-sand-400">{map.desc}</p>
+            <p className="max-w-2xl text-[12px] leading-5 text-sand-400 sm:text-[13px] sm:leading-6">{map.desc}</p>
             <span
-              className="text-[11px] font-bold"
+              className="text-[10px] font-bold sm:text-[11px]"
               style={{ color: map.color }}
             >
               {map.titleEn}
@@ -296,30 +304,30 @@ export default function MapsGallery() {
     activeFilter === "all" ? MAPS : MAPS.filter((m) => m.category === activeFilter);
 
   return (
-    <section id="maps-gallery" className="relative overflow-hidden py-24 md:py-32">
+    <section id="maps-gallery" className="relative overflow-hidden py-16 sm:py-20 md:py-24">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/10 to-transparent" />
       <div className="bg-grid-lines absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_50%,black,transparent)]" />
 
-      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
         <SectionHeader
           index="٠٤"
           eyebrow="معرض الخرائط"
           title="خرائط المشروع"
           accent="كاملةً "
-          desc={`${PROJECT_MAP_COUNT} خريطة توثّق كل مرحلة من مراحل التحليل — من البيانات المدخلة إلى خريطة القرار النهائية.`}
+          desc={`${PROJECT_MAP_COUNT} خرائط مختارة: استعمالات الأراضي وDEM والطرق والكهرباء والخريطة النهائية.`}
         />
 
         {/* ── filter tabs ── */}
         <Reveal>
-          <div className="mb-10 flex flex-wrap justify-center gap-2.5">
-            {(["all", "input", "criteria", "exclusion", "output"] as Category[]).map((cat) => {
+          <div className="mb-6 flex flex-wrap justify-center gap-2 sm:mb-8 sm:gap-2.5">
+            {FILTER_CATEGORIES.map((cat) => {
               const cfg = cat === "all" ? { label: "الكل", color: "#f5eedd" } : CAT_CONFIG[cat];
               const isActive = activeFilter === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => setActiveFilter(cat)}
-                  className="rounded-full border px-5 py-2 text-[12.5px] font-bold transition-all duration-300"
+                  className="rounded-full border px-3 py-1.5 text-[11px] font-bold transition-all duration-300 sm:px-5 sm:py-2 sm:text-[12.5px]"
                   style={
                     isActive
                       ? {
@@ -350,7 +358,7 @@ export default function MapsGallery() {
         {/* ── grid ── */}
         <motion.div
           layout
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((map) => (
@@ -372,11 +380,7 @@ export default function MapsGallery() {
                     openLightbox(map, event.currentTarget);
                   }
                 }}
-                className={cn(
-                  "group relative cursor-zoom-in overflow-hidden rounded-2xl border transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]",
-                  /* final output card spans 2 cols */
-                  map.id === 13 && "sm:col-span-2 xl:col-span-2"
-                )}
+                className="group relative cursor-zoom-in overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.4)]"
                 style={{
                   borderColor: map.color + "25",
                   borderRadius: map.id === 13 ? "12px" : undefined,
@@ -384,19 +388,14 @@ export default function MapsGallery() {
               >
                 {/* ── image — object-contain, full dims, no crop ── */}
                 <div
-                  className="relative flex items-center justify-center bg-night-950"
-                  style={{
-                    /* fixed card height so grid stays tidy */
-                    minHeight: map.id === 13 ? 260 : 210,
-                    padding: "12px",
-                  }}
+                  className="relative flex h-32 items-center justify-center bg-night-950 p-2 sm:h-40 sm:p-3 lg:h-44"
                 >
                   <img
                     src={map.src}
                     alt={map.title}
-                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
-                    style={{ maxHeight: map.id === 13 ? 240 : 190 }}
+                    className="h-full max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                     loading="lazy"
+                    decoding="async"
                   />
                   <ShapefileWatermark />
 
@@ -410,7 +409,7 @@ export default function MapsGallery() {
 
                   {/* card index */}
                   <span className="tabular absolute left-3 top-3 rounded-full border border-white/[0.07] bg-night-950/60 px-2.5 py-1 text-[9.5px] font-bold text-sand-500 backdrop-blur-md">
-                    {String(map.id).padStart(2, "0")}
+                    {String(MAPS.indexOf(map) + 1).padStart(2, "0")}
                   </span>
 
                   {/* accent glow on hover */}
@@ -422,25 +421,25 @@ export default function MapsGallery() {
 
                 {/* ── info bar ── */}
                 <div
-                  className="border-t px-4 py-3"
+                  className="border-t px-2.5 py-2 sm:px-4 sm:py-3"
                   style={{ borderColor: map.color + "20", background: "rgba(10,14,24,0.92)" }}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <span
-                        className="mb-1 inline-block rounded-full px-2.5 py-0.5 text-[9.5px] font-bold"
+                        className="mb-1 inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[8.5px] font-bold sm:px-2.5 sm:text-[9.5px]"
                         style={{ background: map.color + "18", color: map.color, border: `1px solid ${map.color}30` }}
                       >
                         {map.tag}
                       </span>
-                      <h3 className="truncate font-display text-[14px] font-extrabold text-sand-100">
+                      <h3 className="truncate font-display text-[12px] font-extrabold text-sand-100 sm:text-[14px]">
                         {map.title}
                       </h3>
-                      <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-sand-500">
+                      <p className="mt-1 hidden line-clamp-2 text-[11px] leading-5 text-sand-500 sm:block">
                         {map.desc}
                       </p>
                     </div>
-                    <span className="mt-1 shrink-0 text-[9.5px] font-semibold text-sand-500 opacity-50">
+                    <span className="mt-1 hidden shrink-0 text-[9.5px] font-semibold text-sand-500 opacity-50 sm:block">
                       {map.titleEn}
                     </span>
                   </div>
@@ -459,20 +458,21 @@ export default function MapsGallery() {
         {/* ── count strip ── */}
         <Reveal delay={0.2}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
-            {(Object.entries(CAT_CONFIG) as [MapCard["category"], (typeof CAT_CONFIG)[keyof typeof CAT_CONFIG]][]).map(
-              ([cat, cfg]) => (
-                <div key={cat} className="flex items-center gap-2 text-[12px] font-semibold text-sand-400">
+            {MAP_CATEGORIES.map((cat) => {
+              const cfg = CAT_CONFIG[cat];
+              return (
+                <div key={cat} className="flex items-center gap-2 text-[11px] font-semibold text-sand-400 sm:text-[12px]">
                   <span
                     className="h-2.5 w-2.5 rounded-full"
                     style={{ background: cfg.color, boxShadow: `0 0 6px ${cfg.color}` }}
                   />
                   {cfg.label}
                   <span className="tabular text-sand-100">
-                    ({MAPS.filter((m) => m.category === cat).length})
+                    ({MAPS.filter((map) => map.category === cat).length})
                   </span>
                 </div>
-              )
-            )}
+              );
+            })}
           </div>
         </Reveal>
       </div>
