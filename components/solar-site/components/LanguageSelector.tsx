@@ -1,5 +1,6 @@
 "use client";
 
+import { Globe2 } from "lucide-react";
 import { LOCALE_OPTIONS } from "../lib/translations";
 import { useLocale } from "../LocaleProvider";
 
@@ -7,13 +8,17 @@ export default function LanguageSelector() {
   const { locale, setLocale, t } = useLocale();
 
   return (
-    <label className="relative inline-flex h-10 items-center">
+    <label className="relative inline-flex h-10 items-center gap-2 rounded-xl border border-solar-400/50 bg-solar-400/10 px-2.5 text-sand-100 shadow-[0_0_18px_rgba(251,191,36,0.08)] transition-colors hover:border-solar-300 focus-within:ring-2 focus-within:ring-solar-300/70">
+      <Globe2 aria-hidden="true" className="h-4 w-4 shrink-0 text-solar-300" />
       <span className="sr-only">{t("لغة الموقع")}</span>
+      <span aria-hidden="true" className="hidden text-[11px] font-semibold text-sand-200 sm:inline">
+        {t("لغة الموقع")}
+      </span>
       <select
         aria-label={t("لغة الموقع")}
         value={locale}
         onChange={(event) => setLocale(event.target.value as (typeof LOCALE_OPTIONS)[number]["code"])}
-        className="h-10 max-w-[8.25rem] appearance-none rounded-xl border border-white/10 bg-night-950/75 ps-3 pe-8 text-xs font-semibold text-sand-100 outline-none transition-colors hover:border-solar-400/35 focus-visible:ring-2 focus-visible:ring-solar-400"
+        className="h-9 w-[5.9rem] appearance-none border-0 bg-transparent ps-1 pe-4 text-xs font-bold text-sand-50 outline-none"
       >
         {LOCALE_OPTIONS.map((option) => (
           <option key={option.code} value={option.code} className="bg-night-900">
@@ -21,7 +26,7 @@ export default function LanguageSelector() {
           </option>
         ))}
       </select>
-      <span aria-hidden="true" className="pointer-events-none absolute end-3 text-[9px] text-sand-400">
+      <span aria-hidden="true" className="pointer-events-none absolute end-2 text-[9px] text-solar-300">
         ▾
       </span>
     </label>
