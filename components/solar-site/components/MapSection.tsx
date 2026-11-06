@@ -1,6 +1,6 @@
 "use client";
 
-import { Reveal, SectionHeader } from "./Shared";
+import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
 
 export default function MapSection() {
   return (
@@ -16,7 +16,7 @@ export default function MapSection() {
         />
 
         <Reveal>
-          <div className="overflow-hidden rounded-[28px] border border-white/[0.09] bg-night-950 shadow-[0_40px_100px_rgba(0,0,0,0.55)]">
+          <div className="relative overflow-hidden rounded-[28px] border border-white/[0.09] bg-night-950 shadow-[0_40px_100px_rgba(0,0,0,0.55)]">
             <iframe
               src="/solar-sites-map.html"
               title="خريطة تفاعلية للمواقع المقترحة لمحطات الطاقة الشمسية"
@@ -26,6 +26,7 @@ export default function MapSection() {
               className="block w-full border-0 bg-night-900"
               style={{ height: "clamp(560px, 78vh, 820px)" }}
             />
+            <ShapefileWatermark />
           </div>
         </Reveal>
       </div>

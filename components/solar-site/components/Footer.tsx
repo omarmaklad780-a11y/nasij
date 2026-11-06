@@ -93,6 +93,36 @@ export default function Footer() {
           </div>
         </Reveal>
 
+        <Reveal delay={0.14} className="mt-12">
+          <div className="grid gap-6 rounded-3xl border border-solar-400/15 bg-night-950/55 p-6 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.2fr] lg:items-center lg:p-8">
+            <div className="flex items-center gap-4">
+              <img
+                src="/images/arts-geomatics-emblem.png"
+                alt="شارة تعريفية لمشروع الجيومتكس بكلية الآداب، جامعة المنوفية"
+                className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                loading="lazy"
+              />
+              <div>
+                <p className="text-[10px] font-bold tracking-wide text-solar-300">قسم الجيومتكس</p>
+                <p className="mt-1 font-display text-[15px] font-extrabold text-sand-100">كلية الآداب</p>
+                <p className="mt-1 text-[12px] font-semibold text-sand-400">جامعة المنوفية</p>
+              </div>
+            </div>
+
+            <div className="border-t border-white/10 pt-5 sm:border-t-0 sm:pt-0 lg:border-s lg:ps-6">
+              <p className="mb-2 text-[10px] font-bold tracking-wide text-solar-300">فريق العمل</p>
+              <p className="text-[13px] font-bold text-sand-100">طلاب قسم الجيومتكس</p>
+              <p className="mt-1 text-[12px] leading-6 text-sand-400">كلية الآداب · جامعة المنوفية</p>
+            </div>
+
+            <div className="border-t border-white/10 pt-5 sm:col-span-2 sm:border-t-0 sm:pt-0 lg:col-span-1 lg:border-s lg:ps-6">
+              <p className="mb-2 text-[10px] font-bold tracking-wide text-solar-300">تحت إشراف</p>
+              <p className="text-[13px] font-bold text-sand-100">المعيدة ياسمين فكري</p>
+              <p className="mt-1 text-[12px] leading-6 text-sand-400">الأستاذ الدكتور إسماعيل يوسف إسماعيل</p>
+            </div>
+          </div>
+        </Reveal>
+
         <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-white/[0.06] pt-7 sm:flex-row">
           <p className="text-[12px] text-sand-500">
             مشروع أكاديمي — الجغرافيا ونظم المعلومات الجغرافية · صور الأساس: Esri World Imagery

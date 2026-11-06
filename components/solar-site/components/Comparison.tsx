@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
-import { Reveal, SectionHeader } from "./Shared";
+import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
 
 const MAP_IMAGE_BASE = "https://github.com/maklad01141874656-sudo/images/blob/main/";
 const IRRADIANCE_MAP =
@@ -96,6 +96,8 @@ export default function Comparison() {
             >
               الناتج — الملاءمة النهائية
             </span>
+
+            <ShapefileWatermark />
 
             <div
               className="absolute inset-y-0 z-20"

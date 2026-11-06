@@ -142,7 +142,7 @@ export default function Criteria() {
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <h4 className="font-display text-lg font-extrabold text-sand-100">
                 المقياس الموحّد بعد إعادة التصنيف
-                <span className="text-solar-400"> Reclassify 1 → 5</span>
+                <span className="text-solar-400">Reclassify 1 → 5</span>
               </h4>
               <p className="text-[12px] text-sand-500">
                 * الميل عامل موزون في التفضيل بعد تهذيبه، وحادّه (أكبر من 8°) يدخل قناع الاستبعاد

@@ -87,6 +87,22 @@ export function SectionHeader({
   );
 }
 
+/* ---------- project watermark ---------- */
+export function ShapefileWatermark() {
+  return (
+    <span
+      dir="ltr"
+      className="pointer-events-none absolute bottom-3 right-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-night-950/85 px-2.5 py-1.5 font-mono text-[9px] font-extrabold tracking-[0.12em] text-white shadow-lg backdrop-blur-sm"
+    >
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 rounded-full bg-solar-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"
+      />
+      Shapefile 4U
+    </span>
+  );
+}
+
 /* ---------- count up ---------- */
 export function useCountUp(target: number, duration = 1800) {
   const ref = useRef<HTMLSpanElement>(null);

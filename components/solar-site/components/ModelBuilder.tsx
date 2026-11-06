@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sigma, Scale, ZoomIn, X } from "lucide-react";
 import { WEIGHTS } from "../lib/data";
-import { Reveal, SectionHeader } from "./Shared";
+import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
 
 /** donut chart for weights */
 function WeightsDonut() {
@@ -98,6 +98,7 @@ export default function ModelBuilder() {
                 loading="lazy"
                 draggable={false}
               />
+              <ShapefileWatermark />
             </div>
 
             {/* ── caption ── */}
@@ -166,6 +167,7 @@ export default function ModelBuilder() {
                   className="w-full"
                   draggable={false}
                 />
+                <ShapefileWatermark />
                 <button
                   onClick={() => setExpanded(false)}
                   className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-night-950/80 text-sand-200 backdrop-blur-md transition-all hover:bg-night-950 hover:text-solar-300"

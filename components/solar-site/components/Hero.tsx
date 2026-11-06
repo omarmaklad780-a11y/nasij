@@ -141,7 +141,7 @@ export default function Hero() {
           <StatCounter value={681} suffix="ألف كم²" label="مساحة نطاق الدراسة — ثلثا مساحة مصر" />
           <StatCounter value={3200} suffix="ك.و.س/م²" label="ذروة الإشعاع الشمسي السنوي" />
           <StatCounter value={7} suffix="طبقات" label="مدخلات مكانية داخل النموذج" />
-          <StatCounter value={6} suffix="مواقع" label="مواقع مرشّحة في الخريطة النهائية" />
+          <StatCounter value={18} suffix="مواقع" label="مواقع مرشّحة في الخريطة النهائية" />
         </div>
       </motion.div>
 

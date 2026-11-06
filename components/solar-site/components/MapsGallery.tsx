@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
-import { Reveal, SectionHeader } from "./Shared";
+import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
 import { cn } from "../utils/cn";
 
 /* ─────────────────────────────────────────────────────────────────
@@ -251,6 +251,7 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
             className="h-full max-h-[65vh] w-full object-contain"
             loading="lazy"
           />
+          <ShapefileWatermark />
         </div>
 
         {/* bottom info */}
@@ -392,6 +393,7 @@ export default function MapsGallery() {
                     style={{ maxHeight: map.id === 13 ? 240 : 190 }}
                     loading="lazy"
                   />
+                  <ShapefileWatermark />
 
                   {/* subtle vignette */}
                   <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(5,7,13,0.55))]" />

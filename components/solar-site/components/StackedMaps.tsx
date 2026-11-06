@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Gauge,
 } from "lucide-react";
-import { SectionHeader, Reveal } from "./Shared";
+import { SectionHeader, Reveal, ShapefileWatermark } from "./Shared";
 
 /* ================================================================
    CARD DATA — each represents a GIS / spatial analysis layer
@@ -341,7 +341,7 @@ function StickyCard({
 
           {/* map preview and facts */}
           <div className="order-1 flex flex-col justify-center gap-4 md:order-2">
-            <div className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#f4f0e8] p-2 shadow-[0_18px_45px_rgba(0,0,0,0.32)]">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#f4f0e8] p-2 shadow-[0_18px_45px_rgba(0,0,0,0.32)]">
               <img
                 src={card.bgImage}
                 alt={`معاينة ${card.title}`}
@@ -349,6 +349,7 @@ function StickyCard({
                 loading="lazy"
                 draggable={false}
               />
+              <ShapefileWatermark />
             </div>
             <div className="grid grid-cols-2 gap-3">
               {card.stats.map((s, si) => (

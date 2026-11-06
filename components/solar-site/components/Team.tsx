@@ -28,7 +28,7 @@ export default function Team() {
           eyebrow="فريق العمل"
           title="من صنعوا"
           accent="هذا التحليل"
-          desc="خمسة باحثين جمعهم شغف الجغرافيا ونظم المعلومات الجغرافية لبناء نموذج تحليل مكاني متكامل للصحراء الغربية."
+          desc="فريق طلابي من قسم الجيومتكس بكلية الآداب، جامعة المنوفية، يعمل على بناء نموذج تحليل مكاني متكامل للصحراء الغربية."
         />
 
         {/* cards grid */}
@@ -89,7 +89,7 @@ export default function Team() {
                 فريق واحد — <span className="text-gradient-solar">خريطة واحدة للقرار</span>
               </p>
               <p className="mt-1.5 text-[12.5px] leading-6 text-sand-400">
-                تحليل مكاني متكامل للصحراء الغربية المصرية باستخدام ArcGIS Pro ·{" "}
+                طلاب قسم الجيومتكس — كلية الآداب، جامعة المنوفية ·{" "}
                 <span className="font-semibold text-sand-300">2025 – 2026</span>
               </p>
             </div>
