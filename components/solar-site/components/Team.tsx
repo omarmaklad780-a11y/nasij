@@ -73,6 +73,11 @@ export default function Team() {
                 <h3 className="relative font-display text-[16.5px] font-extrabold leading-[1.55] text-sand-100">
                   {m.name}
                 </h3>
+                {m.role && (
+                  <span className="relative mt-3 rounded-full border border-solar-400/25 bg-solar-400/10 px-3 py-1 text-[10px] font-bold tracking-wide text-solar-300">
+                    {m.role}
+                  </span>
+                )}
               </div>
             </Reveal>
           ))}

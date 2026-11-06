@@ -302,10 +302,11 @@ export const DATA_SOURCES: DataSource[] = [
 /* ---------------- team ---------------- */
 export interface Member {
   name: string;
+  role?: string;
 }
 
 export const TEAM: Member[] = [
-  { name: "عمر عبده فوزى مقلد" },
+  { name: "عمر عبده فوزى مقلد", role: "Team Leader" },
   { name: "محمد ياسر ايوب" },
   { name: "أحمد السيد عبداللطيف" },
   { name: "محمود عمرو زناتى" },

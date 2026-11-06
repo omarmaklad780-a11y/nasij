@@ -90,16 +90,20 @@ export function SectionHeader({
 /* ---------- project watermark ---------- */
 export function ShapefileWatermark() {
   return (
-    <span
-      dir="ltr"
-      className="pointer-events-none absolute bottom-3 right-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-night-950/85 px-2.5 py-1.5 font-mono text-[9px] font-extrabold tracking-[0.12em] text-white shadow-lg backdrop-blur-sm"
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-30 grid grid-cols-2 place-items-center overflow-hidden px-3 py-4 sm:grid-cols-3"
     >
-      <span
-        aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full bg-solar-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"
-      />
-      Shapefile 4U
-    </span>
+      {Array.from({ length: 12 }, (_, index) => (
+        <span
+          key={index}
+          dir="ltr"
+          className="select-none whitespace-nowrap -rotate-[22deg] font-mono text-[10px] font-extrabold tracking-[0.12em] text-white/25 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] sm:text-xs"
+        >
+          Shapefile 4U
+        </span>
+      ))}
+    </div>
   );
 }
 
