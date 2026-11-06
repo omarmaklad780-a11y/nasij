@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun } from "lucide-react";
+import { useLocale } from "../LocaleProvider";
 
 export default function Preloader() {
+  const { t } = useLocale();
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
 
@@ -44,7 +46,7 @@ export default function Preloader() {
                 <span className="text-xl text-solar-400">%</span>
               </div>
               <p className="text-xs font-medium tracking-wide text-sand-400">
-                جارٍ تجهيز نطاق الدراسة… الصحراء الغربية
+                {t("جارٍ تجهيز نطاق الدراسة… الصحراء الغربية")}
               </p>
               <div className="h-[3px] w-56 overflow-hidden rounded-full bg-white/[0.06]">
                 <div

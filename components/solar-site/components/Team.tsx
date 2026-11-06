@@ -2,6 +2,7 @@ import { Sun, Users, User } from "lucide-react";
 import { TEAM } from "../lib/data";
 import { Reveal, SectionHeader } from "./Shared";
 import { cn } from "../utils/cn";
+import { useLocale } from "../LocaleProvider";
 
 const AVATAR_HUES = [
   "from-solar-300 to-solar-600",
@@ -12,6 +13,8 @@ const AVATAR_HUES = [
 ];
 
 export default function Team() {
+  const { t } = useLocale();
+
   return (
     <section id="team" className="relative overflow-hidden py-24 md:py-36">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/10 to-transparent" />
@@ -28,7 +31,7 @@ export default function Team() {
           eyebrow="فريق العمل"
           title="من صنعوا"
           accent="هذا التحليل"
-          desc="فريق طلابي من قسم الجيومتكس بكلية الآداب، جامعة المنوفية، يعمل على بناء نموذج تحليل مكاني متكامل للصحراء الغربية."
+          desc="فريق طلابي من قسم الجيوماتكس بكلية الآداب، جامعة المنوفية، يعمل على بناء نموذج تحليل مكاني متكامل للصحراء الغربية."
         />
 
         {/* cards grid */}
@@ -71,11 +74,11 @@ export default function Team() {
 
                 {/* name only */}
                 <h3 className="relative font-display text-[16.5px] font-extrabold leading-[1.55] text-sand-100">
-                  {m.name}
+                  {t(m.name)}
                 </h3>
                 {m.role && (
                   <span className="relative mt-3 rounded-full border border-solar-400/25 bg-solar-400/10 px-3 py-1 text-[10px] font-bold tracking-wide text-solar-300">
-                    {m.role}
+                    {t(m.role)}
                   </span>
                 )}
               </div>
@@ -91,17 +94,17 @@ export default function Team() {
             </span>
             <div className="flex-1">
               <p className="font-display text-lg font-extrabold text-sand-100">
-                فريق واحد — <span className="text-gradient-solar">خريطة واحدة للقرار</span>
+                {t("فريق واحد — ")}<span className="text-gradient-solar">{t("خريطة واحدة للقرار")}</span>
               </p>
               <p className="mt-1.5 text-[12.5px] leading-6 text-sand-400">
-                طلاب قسم الجيومتكس — كلية الآداب، جامعة المنوفية ·{" "}
+                {t("طلاب قسم الجيوماتكس — كلية الآداب، جامعة المنوفية ·")}{" "}
                 <span className="font-semibold text-sand-300">2025 – 2026</span>
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5">
               <Users className="h-4 w-4 text-solar-400" />
               <span className="font-display text-[15px] font-black text-sand-100">5</span>
-              <span className="text-[12px] text-sand-400">أعضاء</span>
+              <span className="text-[12px] text-sand-400">{t("أعضاء")}</span>
             </div>
           </div>
         </Reveal>

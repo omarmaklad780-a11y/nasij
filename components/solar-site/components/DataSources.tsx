@@ -1,6 +1,7 @@
 import { ExternalLink, Database } from "lucide-react";
 import { DATA_SOURCES } from "../lib/data";
 import { Reveal, SectionHeader } from "./Shared";
+import { useLocale } from "../LocaleProvider";
 
 const PROVIDER_LOGOS: Record<string, string> = {
   "NASA / USGS": "🛰️",
@@ -10,6 +11,9 @@ const PROVIDER_LOGOS: Record<string, string> = {
 };
 
 export default function DataSources() {
+  const { localize } = useLocale();
+  const dataSources = localize(DATA_SOURCES);
+
   return (
     <section id="datasources" className="relative overflow-hidden py-16 md:py-24">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/10 to-transparent" />
@@ -23,7 +27,7 @@ export default function DataSources() {
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {DATA_SOURCES.map((ds, i) => (
+          {dataSources.map((ds, i) => (
             <Reveal key={ds.nameEn} delay={0.07 * i}>
               <div
                 className="group relative h-full overflow-hidden rounded-3xl border bg-night-900/70 p-6 transition-all duration-500 hover:-translate-y-1.5"

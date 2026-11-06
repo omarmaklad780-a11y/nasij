@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
+import { useLocale } from "../LocaleProvider";
 
 const MAP_IMAGE_BASE = "https://github.com/maklad01141874656-sudo/images/blob/main/";
 const IRRADIANCE_MAP =
@@ -17,6 +18,8 @@ const DATA_SOURCES = [
 ];
 
 export default function Comparison() {
+  const { t, localize } = useLocale();
+  const sources = localize(DATA_SOURCES);
   const [pos, setPos] = useState(56);
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -57,7 +60,7 @@ export default function Comparison() {
           <div
             ref={trackRef}
             role="group"
-            aria-label="مقارنة خريطة الإشعاع الشمسي بخريطة الملاءمة النهائية للصحراء الغربية"
+            aria-label={t("مقارنة خريطة الإشعاع الشمسي بخريطة الملاءمة النهائية للصحراء الغربية")}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={stop}
@@ -66,7 +69,7 @@ export default function Comparison() {
           >
             <img
               src={IRRADIANCE_MAP}
-              alt="خريطة الإشعاع الشمسي السنوي GHI للصحراء الغربية من Global Solar Atlas"
+              alt={t("خريطة الإشعاع الشمسي السنوي GHI للصحراء الغربية من Global Solar Atlas")}
               className="pointer-events-none absolute inset-0 h-full w-full object-contain p-2 md:p-3"
               draggable={false}
               loading="lazy"
@@ -79,7 +82,7 @@ export default function Comparison() {
             >
               <img
                 src={FINAL_SUITABILITY_MAP}
-                alt="الخريطة النهائية لمواقع الملاءمة الشمسية في الصحراء الغربية، Weighted_RC_A1"
+                alt={t("الخريطة النهائية لمواقع الملاءمة الشمسية في الصحراء الغربية، Weighted_RC_A1")}
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain p-2 md:p-3"
                 draggable={false}
                 loading="lazy"
@@ -88,13 +91,13 @@ export default function Comparison() {
             </div>
 
             <span className="pointer-events-none absolute right-4 top-4 rounded-full border border-white/20 bg-night-950/85 px-3.5 py-2 text-[11px] font-bold text-sand-100 shadow-lg backdrop-blur-md md:right-5 md:top-5 md:px-4 md:text-[12px]">
-              مدخل — الإشعاع الشمسي · GHI
+              {t("مدخل — الإشعاع الشمسي · GHI")}
             </span>
             <span
               className="pointer-events-none absolute left-4 top-4 rounded-full border border-solar-300/50 bg-solar-400/95 px-3.5 py-2 text-[11px] font-black text-night-950 shadow-lg backdrop-blur-md md:left-5 md:top-5 md:px-4 md:text-[12px]"
               style={{ opacity: pos > 18 ? 1 : 0 }}
             >
-              الناتج — الملاءمة النهائية
+              {t("الناتج — الملاءمة النهائية")}
             </span>
 
             <ShapefileWatermark />
@@ -107,11 +110,11 @@ export default function Comparison() {
               <button
                 type="button"
                 role="slider"
-                aria-label="نسبة ظهور خريطة الملاءمة النهائية"
+                aria-label={t("نسبة ظهور خريطة الملاءمة النهائية")}
                 aria-valuemin={8}
                 aria-valuemax={92}
                 aria-valuenow={Math.round(pos)}
-                aria-valuetext={`خريطة الملاءمة ظاهرة بنسبة ${Math.round(pos)} بالمئة`}
+                aria-valuetext={t("خريطة الملاءمة ظاهرة بنسبة {percent} بالمئة").replace("{percent}", String(Math.round(pos)))}
                 aria-orientation="horizontal"
                 onKeyDown={(event) => {
                   if (event.key === "ArrowLeft") {
@@ -136,7 +139,7 @@ export default function Comparison() {
 
         <Reveal delay={0.12}>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3.5 rounded-3xl border border-white/[0.07] bg-night-900/70 px-7 py-5">
-            {DATA_SOURCES.map((source) => (
+            {sources.map((source) => (
               <span
                 key={source.label}
                 className="flex items-center gap-2.5 text-[12px] font-bold text-sand-300"

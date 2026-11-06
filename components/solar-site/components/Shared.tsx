@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 import { cn } from "../utils/cn";
+import { useLocale } from "../LocaleProvider";
 
 /* ---------- reveal on scroll ---------- */
 export function Reveal({
@@ -45,6 +46,7 @@ export function SectionHeader({
   desc?: string;
   align?: "center" | "start";
 }) {
+  const { t } = useLocale();
   const centered = align === "center";
   return (
     <div
@@ -55,18 +57,18 @@ export function SectionHeader({
     >
       <Reveal>
         <span className="inline-flex items-center gap-3 rounded-full border border-solar-400/25 bg-solar-400/[0.06] px-4 py-1.5 text-[12px] font-semibold tracking-wide text-solar-300">
-          <span className="tabular text-solar-500">{index}</span>
+          <span className="tabular text-solar-500">{t(index)}</span>
           <span className="h-3 w-px bg-solar-400/30" />
-          {eyebrow}
+          {t(eyebrow)}
         </span>
       </Reveal>
       <Reveal delay={0.08}>
         <h2 className="font-display text-3xl font-extrabold leading-[1.35] text-sand-100 sm:text-4xl lg:text-[2.9rem] lg:leading-[1.3]">
-          {title}
+          {t(title)}
           {accent && (
             <>
-              {" "}
-              <span className="text-gradient-solar">{accent}</span>
+              {" "}
+              <span className="text-gradient-solar">{t(accent)}</span>
             </>
           )}
         </h2>
@@ -79,7 +81,7 @@ export function SectionHeader({
               centered && "mx-auto"
             )}
           >
-            {desc}
+            {t(desc)}
           </p>
         </Reveal>
       )}
@@ -142,6 +144,7 @@ export function StatCounter({
   suffix?: string;
   label: string;
 }) {
+  const { t } = useLocale();
   const { ref, value: v } = useCountUp(value);
   return (
     <div className="flex flex-col items-center gap-1.5 text-center">
@@ -150,9 +153,9 @@ export function StatCounter({
           maximumFractionDigits: decimals,
           minimumFractionDigits: decimals,
         })}
-        {suffix && <span className="ms-1 text-base font-bold text-solar-400 sm:text-lg">{suffix}</span>}
+        {suffix && <span className="ms-1 text-base font-bold text-solar-400 sm:text-lg">{t(suffix)}</span>}
       </span>
-      <span className="text-[11.5px] font-medium leading-5 text-sand-400 sm:text-xs">{label}</span>
+      <span className="text-[11.5px] font-medium leading-5 text-sand-400 sm:text-xs">{t(label)}</span>
     </div>
   );
 }

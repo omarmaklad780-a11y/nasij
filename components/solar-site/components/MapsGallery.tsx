@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
 import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
+import { useLocale } from "../LocaleProvider";
 
 /* ─────────────────────────────────────────────────────────────────
    MAPS DATA  — 13 static project maps
@@ -176,6 +177,8 @@ const FILTER_CATEGORIES: Category[] = ["all", ...MAP_CATEGORIES];
    LIGHTBOX
 ───────────────────────────────────────────────────────────────── */
 function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
+  const { t, localize } = useLocale();
+  const localizedMap = localize(map);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -237,12 +240,12 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
             >
               {map.tag}
             </span>
-            <h3 id={`map-lightbox-title-${map.id}`} className="line-clamp-2 min-w-0 font-display text-[13px] font-extrabold leading-5 text-sand-100 sm:text-[17px] sm:leading-normal">{map.title}</h3>
+            <h3 id={`map-lightbox-title-${map.id}`} className="line-clamp-2 min-w-0 font-display text-[13px] font-extrabold leading-5 text-sand-100 sm:text-[17px] sm:leading-normal">{localizedMap.title}</h3>
           </div>
           <button
             type="button"
             ref={closeButtonRef}
-            aria-label="إغلاق نافذة الخريطة"
+            aria-label={t("إغلاق نافذة الخريطة")}
             onClick={onClose}
             className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-sand-300 transition-all hover:border-solar-400/40 hover:text-solar-300 sm:h-9 sm:w-9"
           >
@@ -268,7 +271,7 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
           style={{ borderColor: map.color + "20", background: "#0a0e18" }}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="max-w-2xl text-[12px] leading-5 text-sand-400 sm:text-[13px] sm:leading-6">{map.desc}</p>
+            <p className="max-w-2xl text-[12px] leading-5 text-sand-400 sm:text-[13px] sm:leading-6">{localizedMap.desc}</p>
             <span
               className="text-[10px] font-bold sm:text-[11px]"
               style={{ color: map.color }}
@@ -286,6 +289,9 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
    MAIN COMPONENT
 ───────────────────────────────────────────────────────────────── */
 export default function MapsGallery() {
+  const { t, localize } = useLocale();
+  const maps = localize(MAPS);
+  const categories = localize(CAT_CONFIG);
   const [lightbox, setLightbox] = useState<MapCard | null>(null);
   const [activeFilter, setActiveFilter] = useState<Category>("all");
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -299,7 +305,7 @@ export default function MapsGallery() {
   }, []);
 
   const filtered =
-    activeFilter === "all" ? MAPS : MAPS.filter((m) => m.category === activeFilter);
+    activeFilter === "all" ? maps : maps.filter((m) => m.category === activeFilter);
 
   return (
     <section id="maps-gallery" className="relative overflow-hidden py-16 sm:py-20 md:py-24">
@@ -319,7 +325,7 @@ export default function MapsGallery() {
         <Reveal>
           <div className="mb-6 flex flex-wrap justify-center gap-2 sm:mb-8 sm:gap-2.5">
             {FILTER_CATEGORIES.map((cat) => {
-              const cfg = cat === "all" ? { label: "الكل", color: "#f5eedd" } : CAT_CONFIG[cat];
+              const cfg = cat === "all" ? { label: t("الكل"), color: "#f5eedd" } : categories[cat];
               const isActive = activeFilter === cat;
               return (
                 <button
@@ -344,7 +350,7 @@ export default function MapsGallery() {
                   {cfg.label}
                   {cat !== "all" && (
                     <span className="ms-2 opacity-60">
-                      ({MAPS.filter((m) => m.category === cat).length})
+                      (                  {maps.filter((m) => m.category === cat).length})
                     </span>
                   )}
                 </button>
@@ -369,7 +375,7 @@ export default function MapsGallery() {
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 role="button"
                 tabIndex={0}
-                aria-label={`فتح تفاصيل خريطة ${map.title}`}
+                aria-label={`${t("فتح تفاصيل خريطة")} ${map.title}`}
                 aria-haspopup="dialog"
                 onClick={(event) => openLightbox(map, event.currentTarget)}
                 onKeyDown={(event) => {
@@ -407,7 +413,7 @@ export default function MapsGallery() {
 
                   {/* card index */}
                   <span className="tabular absolute left-3 top-3 rounded-full border border-white/[0.07] bg-night-950/60 px-2.5 py-1 text-[9.5px] font-bold text-sand-500 backdrop-blur-md">
-                    {String(MAPS.indexOf(map) + 1).padStart(2, "0")}
+                    {String(map.id).padStart(2, "0")}
                   </span>
 
                   {/* accent glow on hover */}
@@ -457,7 +463,7 @@ export default function MapsGallery() {
         <Reveal delay={0.2}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
             {MAP_CATEGORIES.map((cat) => {
-              const cfg = CAT_CONFIG[cat];
+              const cfg = categories[cat];
               return (
                 <div key={cat} className="flex items-center gap-2 text-[11px] font-semibold text-sand-400 sm:text-[12px]">
                   <span
@@ -466,7 +472,7 @@ export default function MapsGallery() {
                   />
                   {cfg.label}
                   <span className="tabular text-sand-100">
-                    ({MAPS.filter((map) => map.category === cat).length})
+                    (                  {maps.filter((map) => map.category === cat).length})
                   </span>
                 </div>
               );

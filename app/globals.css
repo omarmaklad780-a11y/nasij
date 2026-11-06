@@ -2,8 +2,8 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Alexandria", "Noto Sans SC", system-ui, sans-serif;
 
   --color-night-950: #05070d;
   --color-night-900: #0a0e18;
@@ -34,6 +34,26 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+html[dir="ltr"] .text-right {
+  text-align: left;
+}
+
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  html[dir="ltr"] #top h1 {
+    font-size: 2.1rem;
+    line-height: 1.2;
+  }
+
+  html[dir="ltr"] #top .hero-copy {
+    font-size: 14px;
+    line-height: 1.7;
+  }
 }
 
 body {
@@ -109,6 +129,27 @@ body {
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes globe-spin {
+  from {
+    transform: perspective(180px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(180px) rotateY(360deg);
+  }
+}
+
+.globe-spin {
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: globe-spin 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-spin {
+    animation: none;
   }
 }
 

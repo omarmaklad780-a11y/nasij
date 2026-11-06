@@ -2,10 +2,21 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MapPin, ArrowDown, Route, Sparkles } from "lucide-react";
 import { StatCounter } from "./Shared";
+import { useLocale } from "../LocaleProvider";
+import type { Locale } from "../lib/translations";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const HERO_HEADINGS: Record<Locale, [string, string, string]> = {
+  ar: ["أين تولد محطّات", "الطاقة الشمسية", "في الصحراء الغربية؟"],
+  en: ["Where to build", "solar power plants", "in the Western Desert?"],
+  fr: ["Où installer", "des centrales solaires", "dans l’Ouest égyptien ?"],
+  de: ["Wo stehen die besten", "Solarkraftwerke?", "in Ägyptens Westwüste?"],
+  zh: ["西部沙漠中的", "太阳能电站", "最佳选址在哪里？"],
+};
 
 export default function Hero() {
+  const { t, locale } = useLocale();
+  const heading = HERO_HEADINGS[locale];
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -22,7 +33,7 @@ export default function Hero() {
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
         <img
           src="/images/hero-desert.jpg"
-          alt="الصحراء الغربية المصرية"
+          alt={t("الصحراء الغربية المصرية")}
           className="h-full w-full object-cover"
         />
       </motion.div>
@@ -53,11 +64,11 @@ export default function Hero() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-night-950/50 px-4 py-1.5 text-[12px] font-semibold text-sand-200 backdrop-blur-md">
             <MapPin className="h-3.5 w-3.5 text-solar-400" />
-            الصحراء الغربية — جمهورية مصر العربية
+            {t("الصحراء الغربية — جمهورية مصر العربية")}
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-night-950/50 px-4 py-1.5 text-[12px] font-semibold text-sand-200 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-solar-400" />
-            تحليل ملاءمة مكانية · ArcGIS Pro
+            {t("تحليل ملاءمة مكانية · ArcGIS Pro")}
           </span>
         </motion.div>
 
@@ -69,7 +80,7 @@ export default function Hero() {
               animate={{ y: 0 }}
               transition={{ duration: 1, delay: 2.25, ease: EASE }}
             >
-              أين تولد محطّات
+              {heading[0]}
             </motion.span>
           </span>
           <span className="block overflow-hidden">
@@ -79,7 +90,7 @@ export default function Hero() {
               animate={{ y: 0 }}
               transition={{ duration: 1, delay: 2.38, ease: EASE }}
             >
-              الطاقة الشمسية
+              {heading[1]}
             </motion.span>
           </span>
           <span className="block overflow-hidden">
@@ -89,7 +100,7 @@ export default function Hero() {
               animate={{ y: 0 }}
               transition={{ duration: 1, delay: 2.51, ease: EASE }}
             >
-              في الصحراء الغربية؟
+              {heading[2]}
             </motion.span>
           </span>
         </h1>
@@ -98,13 +109,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 2.7, ease: EASE }}
-          className="mt-7 max-w-2xl text-[15px] leading-8 text-sand-300 md:text-[17px] md:leading-9"
+          className="hero-copy mt-7 max-w-2xl text-[15px] leading-8 text-sand-300 md:text-[17px] md:leading-9"
         >
-          مشروع بحثي يجيب عن هذا السؤال بمنهج علمي دقيق، عبر دمج سبع طبقات جغرافية —
-          من الإشعاع الشمسي إلى الكثبان الرملية — داخل نموذج{" "}
-          <span className="font-semibold text-solar-300">تراكب موزون (Weighted Overlay)</span>{" "}
-          لاستخراج خريطة ملاءمة نهائية تحدّد أفضل المواقع بأعلى كفاءة وأقل مخاطر،
-          دعماً لرؤية مصر نحو طاقة نظيفة.
+          {t("مشروع بحثي يجيب عن هذا السؤال بمنهج علمي دقيق، عبر دمج سبع طبقات جغرافية — من الإشعاع الشمسي إلى الكثبان الرملية — داخل نموذج")}{" "}
+          <span className="font-semibold text-solar-300">{t("تراكب موزون (Weighted Overlay)")}</span>{" "}
+          {t("لاستخراج خريطة ملاءمة نهائية تحدّد أفضل المواقع بأعلى كفاءة وأقل مخاطر، دعماً لرؤية مصر نحو طاقة نظيفة.")}
         </motion.p>
 
         <motion.div
@@ -118,14 +127,14 @@ export default function Hero() {
             className="group inline-flex items-center gap-2.5 rounded-full bg-solar-400 px-7 py-3.5 text-sm font-bold text-night-950 transition-all hover:bg-solar-300 hover:shadow-[0_0_40px_rgba(251,191,36,0.45)]"
           >
             <MapPin className="h-4.5 w-4.5 transition-transform group-hover:scale-110" />
-            استكشف المواقع المرشّحة
+            {t("استكشف المواقع المرشّحة")}
           </a>
           <a
             href="#model"
             className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.04] px-7 py-3.5 text-sm font-bold text-sand-100 backdrop-blur-md transition-all hover:border-solar-400/40 hover:text-solar-300"
           >
             <Route className="h-4.5 w-4.5" />
-            منهجية التحليل
+            {t("منهجية التحليل")}
           </a>
         </motion.div>
       </motion.div>
@@ -150,7 +159,7 @@ export default function Hero() {
         href="#concept"
         style={{ opacity: fade }}
         className="absolute bottom-44 left-1/2 z-10 hidden -translate-x-1/2 md:block lg:bottom-36"
-        aria-label="مرر للأسفل"
+        aria-label={t("مرر للأسفل")}
       >
         <motion.span
           animate={{ y: [0, 9, 0] }}

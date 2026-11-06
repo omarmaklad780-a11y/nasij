@@ -1,8 +1,11 @@
 "use client";
 
 import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
+import { useLocale } from "../LocaleProvider";
 
 export default function MapSection() {
+  const { locale, t } = useLocale();
+
   return (
     <section id="map" className="relative overflow-hidden py-24 md:py-36">
       <div className="bg-grain absolute inset-0 opacity-40" aria-hidden="true" />
@@ -18,8 +21,8 @@ export default function MapSection() {
         <Reveal>
           <div className="relative overflow-hidden rounded-[28px] border border-white/[0.09] bg-night-950 shadow-[0_40px_100px_rgba(0,0,0,0.55)]">
             <iframe
-              src="/solar-sites-map.html"
-              title="خريطة تفاعلية للمواقع المقترحة لمحطات الطاقة الشمسية"
+              src={`/solar-sites-map.html?lang=${locale}`}
+              title={t("خريطة تفاعلية للمواقع المقترحة لمحطات الطاقة الشمسية")}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen

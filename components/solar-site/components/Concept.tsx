@@ -1,5 +1,6 @@
 import { Quote, Gauge, ShieldCheck, PlugZap, Leaf, Target } from "lucide-react";
 import { Reveal, SectionHeader } from "./Shared";
+import { useLocale } from "../LocaleProvider";
 
 const GOALS = [
   {
@@ -25,6 +26,9 @@ const GOALS = [
 ];
 
 export default function Concept() {
+  const { t, localize } = useLocale();
+  const goals = localize(GOALS);
+
   return (
     <section id="concept" className="relative overflow-hidden py-24 md:py-36">
       <div className="bg-grid-lines absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
@@ -53,19 +57,18 @@ export default function Concept() {
 
               <Quote className="h-9 w-9 text-solar-400/70" strokeWidth={1.4} />
               <blockquote className="my-8 font-display text-2xl font-extrabold leading-[1.7] text-sand-100 md:text-[1.9rem]">
-                «فين أفضل الأماكن في الصحراء الغربية المصرية اللي تنفع لإقامة
-                محطات طاقة شمسية{" "}
-                <span className="text-gradient-solar">بكفاءة عالية</span> وبأقل
-                المخاطر؟»
+                «{t("فين أفضل الأماكن في الصحراء الغربية المصرية اللي تنفع لإقامة محطات طاقة شمسية")}{" "}
+                <span className="text-gradient-solar">{t("بكفاءة عالية")}</span>{" "}
+                {t("وبأقل المخاطر؟»")}
               </blockquote>
 
               <div className="flex flex-wrap items-center gap-2.5">
-                {["مُعايير جغرافية", "أوزان نسبية AHP", "خرائط قرار"].map((t) => (
+                {["مُعايير جغرافية", "أوزان نسبية AHP", "خرائط قرار"].map((tag) => (
                   <span
-                    key={t}
+                    key={tag}
                     className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[12px] font-semibold text-sand-300"
                   >
-                    {t}
+                    {t(tag)}
                   </span>
                 ))}
               </div>
@@ -74,7 +77,7 @@ export default function Concept() {
 
           {/* goals grid */}
           <div className="grid gap-5 sm:grid-cols-2">
-            {GOALS.map((g, i) => (
+            {goals.map((g, i) => (
               <Reveal key={g.title} delay={0.08 * i} className="h-full">
                 <div className="group relative h-full overflow-hidden rounded-3xl border border-white/[0.07] bg-night-900/70 p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-solar-400/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-solar-400/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -95,12 +98,12 @@ export default function Concept() {
                 </span>
                 <div>
                   <h3 className="font-display text-[16px] font-bold text-sand-100">
-                    توافق مع استراتيجية الطاقة المصرية
+                    {t("توافق مع استراتيجية الطاقة المصرية")}
                   </h3>
                   <p className="mt-1.5 text-[13px] leading-7 text-sand-400">
-                    تستهدف مصر الوصول بالطاقة المتجددة إلى{" "}
-                    <span className="tabular font-bold text-suit-300">42%</span> من مزيج الكهرباء
-                    بحلول 2035 — والصحراء الغربية هي الخزّان الشمسي الأكبر لتحقيق هذا الهدف.
+                    {t("تستهدف مصر الوصول بالطاقة المتجددة إلى")}{" "}
+                    <span className="tabular font-bold text-suit-300">42%</span>{" "}
+                    {t("من مزيج الكهرباء")}
                   </p>
                 </div>
                 <span className="tabular me-auto hidden font-display text-5xl font-black text-suit-400/25 md:block">

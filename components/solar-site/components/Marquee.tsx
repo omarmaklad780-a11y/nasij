@@ -1,4 +1,5 @@
 import { Sun } from "lucide-react";
+import { useLocale } from "../LocaleProvider";
 
 const ITEMS = [
   "رؤية مصر 2030",
@@ -12,6 +13,8 @@ const ITEMS = [
 ];
 
 export default function Marquee() {
+  const { t } = useLocale();
+
   return (
     <div className="relative overflow-hidden border-y border-white/[0.06] bg-night-900/70 py-4">
       <div dir="ltr" className="flex w-max animate-[marquee_38s_linear_infinite] items-center gap-10">
@@ -20,7 +23,7 @@ export default function Marquee() {
             key={i}
             className="flex items-center gap-10 whitespace-nowrap text-[13px] font-semibold tracking-wide text-sand-400"
           >
-            {item}
+            {t(item)}
             <Sun className="h-3.5 w-3.5 text-solar-500/70" />
           </span>
         ))}
