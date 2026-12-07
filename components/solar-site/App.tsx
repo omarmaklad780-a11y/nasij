@@ -15,6 +15,7 @@ import MapsGallery from "./components/MapsGallery";
 import Comparison from "./components/Comparison";
 import ModelBuilder from "./components/ModelBuilder";
 import Team from "./components/Team";
+import Report from "./components/Report";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
         <Comparison />
         <ModelBuilder />
         <Team />
+        <Report />
       </main>
       <Footer />
     </div>
