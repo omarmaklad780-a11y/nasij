@@ -1,13 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
-import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
+import { MapImage, Reveal, SectionHeader } from "./Shared";
 import { useLocale } from "../LocaleProvider";
 
-const MAP_IMAGE_BASE = "https://github.com/maklad01141874656-sudo/images/blob/main/";
-const IRRADIANCE_MAP =
-  MAP_IMAGE_BASE + encodeURIComponent("(GHI) لإشعاع الشمسي الأفقي الكلي للصحراء الغربية.jpg") + "?raw=true";
-const FINAL_SUITABILITY_MAP =
-  MAP_IMAGE_BASE + encodeURIComponent("افضل المواقع لإنشاء محطات الطاقة الشمسية.jpg") + "?raw=true";
+const IRRADIANCE_MAP = "/images/maps/map-04";
+const FINAL_SUITABILITY_MAP = "/images/maps/map-13";
 
 const DATA_SOURCES = [
   { label: "Global Solar Atlas", detail: "الإشعاع الشمسي GHI", color: "#fbbf24" },
@@ -67,26 +64,22 @@ export default function Comparison() {
             onPointerCancel={stop}
             className="relative aspect-[3/2] w-full cursor-ew-resize touch-none select-none overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#f3f0e6] shadow-[0_40px_100px_rgba(0,0,0,0.55)]"
           >
-            <img
-              src={IRRADIANCE_MAP}
+            <MapImage
+              base={IRRADIANCE_MAP}
               alt={t("خريطة الإشعاع الشمسي السنوي GHI للصحراء الغربية من Global Solar Atlas")}
+              sizes="(min-width: 1024px) 1216px, 100vw"
               className="pointer-events-none absolute inset-0 h-full w-full object-contain p-2 md:p-3"
-              draggable={false}
-              loading="lazy"
-              decoding="async"
             />
 
             <div
               className="absolute inset-0"
               style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
             >
-              <img
-                src={FINAL_SUITABILITY_MAP}
+              <MapImage
+                base={FINAL_SUITABILITY_MAP}
                 alt={t("الخريطة النهائية لمواقع الملاءمة الشمسية في الصحراء الغربية، Weighted_RC_A1")}
+                sizes="(min-width: 1024px) 1216px, 100vw"
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain p-2 md:p-3"
-                draggable={false}
-                loading="lazy"
-                decoding="async"
               />
             </div>
 
@@ -99,8 +92,6 @@ export default function Comparison() {
             >
               {t("الناتج — الملاءمة النهائية")}
             </span>
-
-            <ShapefileWatermark />
 
             <div
               className="absolute inset-y-0 z-20"

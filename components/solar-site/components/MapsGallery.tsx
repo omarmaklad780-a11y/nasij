@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
-import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
+import { MapImage, Reveal, SectionHeader } from "./Shared";
 import { useLocale } from "../LocaleProvider";
 
 /* ─────────────────────────────────────────────────────────────────
@@ -18,8 +18,6 @@ interface MapCard {
   src: string;
 }
 
-const BASE = "https://github.com/maklad01141874656-sudo/images/blob/main/";
-
 const ALL_MAPS: MapCard[] = [
   {
     id: 1,
@@ -29,7 +27,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "نطاق الدراسة",
     category: "input",
     color: "#60a5fa",
-    src: BASE + encodeURIComponent("(منطقة الدراسة (الصحراء الغربية بجمهورية مصر العربية.jpg") + "?raw=true",
+    src: "/images/maps/map-01",
   },
   {
     id: 2,
@@ -39,7 +37,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "بيانات مدخلة · SRTM",
     category: "input",
     color: "#a78bfa",
-    src: BASE + encodeURIComponent("(DEM) نموذج الارتفاع الرقمي للصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-02",
   },
   {
     id: 3,
@@ -49,7 +47,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "بيانات مدخلة · ESA",
     category: "input",
     color: "#34d399",
-    src: BASE + encodeURIComponent("(Land Cover) الغطاء الأرضي في الصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-03",
   },
   {
     id: 4,
@@ -59,7 +57,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار تفضيلي · 40%",
     category: "criteria",
     color: "#fbbf24",
-    src: BASE + encodeURIComponent("(GHI) لإشعاع الشمسي الأفقي الكلي للصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-04",
   },
   {
     id: 5,
@@ -69,7 +67,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار تفضيلي",
     category: "criteria",
     color: "#c084fc",
-    src: "https://github.com/maklad01141874656-sudo/images/blob/main/(Aspect)%20%D8%A7%D9%84%D8%A7%D8%AA%D8%AC%D8%A7%D9%87%20%D9%84%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9.jpg?raw=true",
+    src: "/images/maps/map-05",
   },
   {
     id: 6,
@@ -79,7 +77,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار تفضيلي · 20%",
     category: "criteria",
     color: "#fb923c",
-    src: BASE + encodeURIComponent("(Slope) الانحدار للصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-06",
   },
   {
     id: 7,
@@ -89,7 +87,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "بيانات مساعدة",
     category: "input",
     color: "#94a3b8",
-    src: BASE + encodeURIComponent("خطوط الكنتور في الصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-07",
   },
   {
     id: 8,
@@ -99,7 +97,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار استبعاد",
     category: "exclusion",
     color: "#f59e0b",
-    src: BASE + encodeURIComponent("الكثبان الرملية في الصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-08",
   },
   {
     id: 9,
@@ -109,7 +107,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار استبعاد",
     category: "exclusion",
     color: "#f87171",
-    src: BASE + encodeURIComponent("(WADPA) محميات طبيعية في الصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-09",
   },
   {
     id: 10,
@@ -119,7 +117,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار تفضيلي · 15%",
     category: "criteria",
     color: "#4ade80",
-    src: BASE + encodeURIComponent("شبكة الطرق فى الصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-10",
   },
   {
     id: 11,
@@ -129,7 +127,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "معيار تفضيلي · 15%",
     category: "criteria",
     color: "#facc15",
-    src: BASE + encodeURIComponent("شبكة الكهرباء في الصحراء الغربية.jpg") + "?raw=true",
+    src: "/images/maps/map-11",
   },
   {
     id: 12,
@@ -139,7 +137,7 @@ const ALL_MAPS: MapCard[] = [
     tag: "مؤشر ملاءمة",
     category: "output",
     color: "#818cf8",
-    src: BASE + encodeURIComponent("مؤشر الملاءمة للطاقة الشمسية.jpg") + "?raw=true",
+    src: "/images/maps/map-12",
   },
   {
     id: 13,
@@ -149,12 +147,12 @@ const ALL_MAPS: MapCard[] = [
     tag: "✦ الخريطة النهائية",
     category: "output",
     color: "#34d399",
-    src: BASE + encodeURIComponent("افضل المواقع لإنشاء محطات الطاقة الشمسية.jpg") + "?raw=true",
+    src: "/images/maps/map-13",
   },
 ];
 
 const MAPS: MapCard[] = ALL_MAPS;
-const PROJECT_MAP_COUNT = MAPS.length + 1; // 13 gallery maps plus the interactive map
+const PROJECT_MAP_COUNT = MAPS.length; // the gallery heading must equal the rendered cards
 
 /* ─────────────────────────────────────────────────────────────────
    CATEGORY CONFIG
@@ -180,6 +178,7 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
   const { t, localize } = useLocale();
   const localizedMap = localize(map);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -254,15 +253,28 @@ function Lightbox({ map, onClose }: { map: MapCard; onClose: () => void }) {
         </div>
 
         {/* image — object-contain, no crop */}
-        <div className="relative min-h-0 flex-1 overflow-hidden bg-night-950 p-1 sm:p-2">
-          <img
-            src={map.src}
-            alt={map.title}
-            className="h-full max-h-[58dvh] w-full object-contain sm:max-h-[65vh]"
-            loading="lazy"
-            decoding="async"
-          />
-          <ShapefileWatermark />
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-night-950 p-1 sm:p-2">
+          <div className="relative w-full" style={{ aspectRatio: "5100 / 3300", maxHeight: "65vh" }}>
+            {!loaded && (
+              <div className="absolute inset-0 grid place-items-center rounded-xl bg-night-900/60">
+                <span className="flex items-center gap-2.5 text-[12px] font-semibold text-sand-400">
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-solar-400/30 border-t-solar-400"
+                  />
+                  {t("جارٍ تحميل الخريطة…")}
+                </span>
+              </div>
+            )}
+            <MapImage
+              base={map.src}
+              alt={map.title}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              loading="eager"
+              onLoad={() => setLoaded(true)}
+              className="mx-auto block h-full max-h-[58dvh] w-full object-contain sm:max-h-[65vh]"
+            />
+          </div>
         </div>
 
         {/* bottom info */}
@@ -349,8 +361,8 @@ export default function MapsGallery() {
                 >
                   {cfg.label}
                   {cat !== "all" && (
-                    <span className="ms-2 opacity-60">
-                      (                  {maps.filter((m) => m.category === cat).length})
+                    <span className="tabular opacity-60">
+                      {" "}({maps.filter((m) => m.category === cat).length})
                     </span>
                   )}
                 </button>
@@ -394,14 +406,12 @@ export default function MapsGallery() {
                 <div
                   className="relative flex h-32 items-center justify-center bg-night-950 p-2 sm:h-40 sm:p-3 lg:h-44"
                 >
-                  <img
-                    src={map.src}
+                  <MapImage
+                    base={map.src}
                     alt={map.title}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                     className="h-full max-h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                    loading="lazy"
-                    decoding="async"
                   />
-                  <ShapefileWatermark />
 
                   {/* subtle vignette */}
                   <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_55%,rgba(5,7,13,0.55))]" />
@@ -431,15 +441,15 @@ export default function MapsGallery() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <span
-                        className="mb-1 inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[8.5px] font-bold sm:px-2.5 sm:text-[9.5px]"
+                        className="mb-1 inline-block max-w-full rounded-full px-2 py-0.5 text-[8.5px] font-bold leading-4 sm:px-2.5 sm:text-[9.5px]"
                         style={{ background: map.color + "18", color: map.color, border: `1px solid ${map.color}30` }}
                       >
                         {map.tag}
                       </span>
-                      <h3 className="truncate font-display text-[12px] font-extrabold text-sand-100 sm:text-[14px]">
+                      <h3 className="font-display text-[12px] font-extrabold leading-snug text-sand-100 sm:text-[14px]">
                         {map.title}
                       </h3>
-                      <p className="mt-1 hidden line-clamp-2 text-[11px] leading-5 text-sand-500 sm:block">
+                      <p className="mt-1 text-[11px] leading-5 text-sand-500 sm:text-[12px] sm:leading-6">
                         {map.desc}
                       </p>
                     </div>
@@ -472,7 +482,7 @@ export default function MapsGallery() {
                   />
                   {cfg.label}
                   <span className="tabular text-sand-100">
-                    (                  {maps.filter((map) => map.category === cat).length})
+                    {" "}({maps.filter((map) => map.category === cat).length})
                   </span>
                 </div>
               );

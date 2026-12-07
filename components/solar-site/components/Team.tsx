@@ -22,7 +22,7 @@ export default function Team() {
         aria-hidden
         className="text-outline pointer-events-none absolute -bottom-10 right-0 select-none font-display text-[15vw] font-black leading-none"
       >
-        TEAM
+        {t("الفريق")}
       </span>
 
       <div className="relative mx-auto max-w-7xl px-5 lg:px-8">

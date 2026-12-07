@@ -15,6 +15,11 @@ import {
   MapPin,
 } from "lucide-react";
 
+/* ---------------- candidate sites (single source of truth) ---------------- */
+/** Number of candidate sites on the final suitability map. Every place that
+ *  mentions the candidate count reads this constant. */
+export const CANDIDATE_SITE_COUNT = 18;
+
 /* ---------------- stations ---------------- */
 export type Tier = "ممتازة" | "جيدة جداً" | "جيدة";
 
@@ -133,6 +138,8 @@ export interface Factor {
   desc: string;
   weight?: number;
   tag: string;
+  /** true when the asterisk in the weight label is explained by the footnote */
+  footnote?: boolean;
 }
 
 export const POSITIVE_FACTORS: Factor[] = [
@@ -172,6 +179,7 @@ export const EXCLUSION_FACTORS: Factor[] = [
     desc: "حذف كل المنحدرات التي تتجاوز 8° والكتل الجبلية لضمان استقرار القواعد وسهولة التسوية.",
     weight: 20,
     tag: "مانع طبوغرافي",
+    footnote: true,
   },
   {
     icon: Leaf,
@@ -250,7 +258,7 @@ export const MODEL_STEPS: ModelStep[] = [
     title: "الترشيح النهائي",
     desc: "تطبيق قناع الاستبعاد على خريطة الملاءمة، ثم استخراج أفضل المواقع وتحويلها إلى طبقة نقاط بإحداثيات دقيقة جاهزة للدراسة الميدانية.",
     tools: ["Extract by Mask", "Raster to Point"],
-    result: "6 مواقع مرشّحة",
+    result: `${CANDIDATE_SITE_COUNT} موقعًا`,
   },
 ];
 
@@ -306,7 +314,7 @@ export interface Member {
 }
 
 export const TEAM: Member[] = [
-  { name: "عمر عبده فوزى مقلد", role: "Team Leader" },
+  { name: "عمر عبده فوزى مقلد", role: "قائد الفريق" },
   { name: "محمد ياسر ايوب" },
   { name: "أحمد السيد عبداللطيف" },
   { name: "محمود عمرو زناتى" },

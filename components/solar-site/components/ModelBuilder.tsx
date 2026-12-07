@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sigma, Scale, ZoomIn, X } from "lucide-react";
 import { WEIGHTS } from "../lib/data";
-import { Reveal, SectionHeader, ShapefileWatermark } from "./Shared";
+import { Reveal, SectionHeader } from "./Shared";
 import { useLocale } from "../LocaleProvider";
 
 /** donut chart for weights */
@@ -99,11 +99,13 @@ export default function ModelBuilder() {
               <img
                 src="/images/model.jpeg"
                 alt={t("مخطط ModelBuilder الفعلي من ArcGIS Pro")}
+                width={1600}
+                height={983}
                 className="block h-auto w-full object-contain transition-transform duration-500 hover:scale-[1.015]"
                 loading="lazy"
+                decoding="async"
                 draggable={false}
               />
-              <ShapefileWatermark />
             </div>
 
             {/* ── caption ── */}
@@ -171,7 +173,6 @@ export default function ModelBuilder() {
                   className="w-full"
                   draggable={false}
                 />
-                <ShapefileWatermark />
                 <button
                   onClick={() => setExpanded(false)}
                   aria-label={t("إغلاق")}

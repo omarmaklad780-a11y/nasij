@@ -128,7 +128,7 @@ export default function Criteria() {
                         <span className="tabular font-display text-xl font-black text-danger-400/90">
                           {f.weight}%
                         </span>
-                        <span className="text-[10px] font-medium text-sand-500">{t("الوزن*")}</span>
+                        <span className="text-[10px] font-medium text-sand-500">{t(f.footnote ? "الوزن*" : "الوزن")}</span>
                       </div>
                     )}
                   </div>

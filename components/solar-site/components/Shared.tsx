@@ -89,23 +89,54 @@ export function SectionHeader({
   );
 }
 
-/* ---------- project watermark ---------- */
-export function ShapefileWatermark() {
+/* ---------- project image ----------
+   Every project image is served from /public as WebP with a JPEG fallback,
+   with width/height and a sizes list so the browser picks a sensible source. */
+export function MapImage({
+  base,
+  alt,
+  sizes,
+  className,
+  width = 1600,
+  height = 1035,
+  loading = "lazy",
+  fetchPriority,
+  onLoad,
+  draggable = false,
+}: {
+  base: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+  width?: number;
+  height?: number;
+  loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
+  onLoad?: () => void;
+  draggable?: boolean;
+}) {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-30 grid grid-cols-2 place-items-center overflow-hidden px-3 py-4 sm:grid-cols-3"
-    >
-      {Array.from({ length: 12 }, (_, index) => (
-        <span
-          key={index}
-          dir="ltr"
-          className="select-none whitespace-nowrap -rotate-[22deg] font-mono text-[10px] font-extrabold tracking-[0.12em] text-white/25 [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] sm:text-xs"
-        >
-          Shapefile 4U
-        </span>
-      ))}
-    </div>
+    <picture className="contents">
+      <source
+        type="image/webp"
+        srcSet={`${base}-800.webp 800w, ${base}-1600.webp 1600w`}
+        sizes={sizes}
+      />
+      <img
+        src={`${base}-800.jpg`}
+        srcSet={`${base}-800.jpg 800w, ${base}-1600.jpg 1600w`}
+        sizes={sizes}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding="async"
+        draggable={draggable}
+        fetchPriority={fetchPriority}
+        onLoad={onLoad}
+        className={className}
+      />
+    </picture>
   );
 }
 
@@ -148,12 +179,15 @@ export function StatCounter({
   const { ref, value: v } = useCountUp(value);
   return (
     <div className="flex flex-col items-center gap-1.5 text-center">
-      <span ref={ref} className="tabular font-display text-2xl font-extrabold text-sand-100 sm:text-3xl lg:text-4xl">
+      {/* Measurements always use Latin digits (see the numeral convention in globals.css). */}
+      <span ref={ref} className="tabular whitespace-nowrap font-display text-2xl font-extrabold text-sand-100 sm:text-3xl lg:text-4xl">
         {v.toLocaleString("en-US", {
           maximumFractionDigits: decimals,
           minimumFractionDigits: decimals,
         })}
-        {suffix && <span className="ms-1 text-base font-bold text-solar-400 sm:text-lg">{t(suffix)}</span>}
+        {suffix && (
+          <span className="ms-1 whitespace-nowrap text-base font-bold text-solar-400 sm:text-lg">{t(suffix)}</span>
+        )}
       </span>
       <span className="text-[11.5px] font-medium leading-5 text-sand-400 sm:text-xs">{t(label)}</span>
     </div>

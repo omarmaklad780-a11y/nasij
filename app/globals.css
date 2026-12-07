@@ -34,6 +34,26 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+/* The hero headline is plain text and visible by default. The `js` class is
+   added in <head> before paint, so only JavaScript visitors see the reveal. */
+.hero-line {
+  display: block;
+}
+
+html.js .hero-line {
+  animation: hero-line-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.25s both;
+}
+
+@keyframes hero-line-in {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 html[dir="ltr"] .text-right {
@@ -408,4 +428,48 @@ body {
   font-weight: 700;
   color: #f5eedd;
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- stacked map cards ----------
+   Below 768 px, and whenever the visitor prefers reduced motion, the cards are a
+   plain stacked list: no pinning, no transforms, no clipped content. */
+.stack-card {
+  position: relative;
+}
+
+.stack-card-inner {
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .stack-card {
+    position: sticky;
+  }
+
+  .stack-card-inner {
+    transform: scale(var(--stack-scale, 1)) rotate(var(--stack-rotate, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js .hero-line {
+    animation: none;
+  }
+
+  .stack-card {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .stack-card-inner {
+    transform: none !important;
+  }
+
+  .stack-card-decor {
+    display: none;
+  }
 }

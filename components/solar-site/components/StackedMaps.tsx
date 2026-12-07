@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, type CSSProperties } from "react";
 import {
   Satellite,
   Mountain,
@@ -11,7 +11,8 @@ import {
   Gauge,
   Zap,
 } from "lucide-react";
-import { SectionHeader, Reveal, ShapefileWatermark } from "./Shared";
+import { SectionHeader, Reveal, MapImage } from "./Shared";
+import { CANDIDATE_SITE_COUNT } from "../lib/data";
 import { useLocale } from "../LocaleProvider";
 
 /* ================================================================
@@ -32,8 +33,7 @@ interface StackCard {
   tools: string[];
 }
 
-const MAP_IMAGE_BASE = "https://github.com/maklad01141874656-sudo/images/blob/main/";
-
+/* Local copies of the project maps, one base path per card. */
 const CARDS: StackCard[] = [
   {
     id: 1,
@@ -51,7 +51,7 @@ const CARDS: StackCard[] = [
     ],
     icon: Satellite,
     accentColor: "#34d399",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(Land Cover) الغطاء الأرضي في الصحراء الغربية.jpg") + "?raw=true",
+    bgImage: "/images/maps/map-03",
     tools: ["WorldCover", "Reclassify", "Set Null"],
   },
   {
@@ -70,7 +70,7 @@ const CARDS: StackCard[] = [
     ],
     icon: Mountain,
     accentColor: "#fb923c",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("(DEM) نموذج الارتفاع الرقمي للصحراء الغربية.jpg") + "?raw=true",
+    bgImage: "/images/maps/map-02",
     tools: ["DEM", "Slope", "Aspect", "Reclassify"],
   },
   {
@@ -89,7 +89,7 @@ const CARDS: StackCard[] = [
     ],
     icon: Route,
     accentColor: "#4ade80",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("شبكة الطرق فى الصحراء الغربية.jpg") + "?raw=true",
+    bgImage: "/images/maps/map-10",
     tools: ["Buffer", "Euclidean Distance", "Reclassify"],
   },
   {
@@ -108,7 +108,7 @@ const CARDS: StackCard[] = [
     ],
     icon: Zap,
     accentColor: "#facc15",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("شبكة الكهرباء في الصحراء الغربية.jpg") + "?raw=true",
+    bgImage: "/images/maps/map-11",
     tools: ["Power Grid", "Buffer", "Euclidean Distance", "Reclassify"],
   },
   {
@@ -122,11 +122,11 @@ const CARDS: StackCard[] = [
       { label: "الناتج", value: "Weighted_RC_A1" },
       { label: "طريقة الدمج", value: "Weighted Overlay" },
       { label: "مقياس الملاءمة", value: "1–5" },
-      { label: "المواقع المرشحة", value: "18 موقعًا" },
+      { label: "المواقع المرشحة", value: `${CANDIDATE_SITE_COUNT} موقعًا` },
     ],
     icon: Crosshair,
     accentColor: "#34d399",
-    bgImage: MAP_IMAGE_BASE + encodeURIComponent("افضل المواقع لإنشاء محطات الطاقة الشمسية.jpg") + "?raw=true",
+    bgImage: "/images/maps/map-13",
     tools: ["Weighted Overlay", "Reclassify", "Extract by Mask"],
   },
 ];
@@ -216,29 +216,33 @@ function StickyCard({
   const stickyTop = 80 + index * 18;          // each card stacks 18 px lower
   const scaleOffset = 1 - index * 0.012;       // deeper cards slightly smaller
   const borderRadius = 28 + index * 2;
+  /* The stacking transform and the pinning live in CSS (globals.css) so that
+     phones and reduced-motion visitors get a plain, unclipped list. */
+  const stackStyle = {
+    top: stickyTop,
+    zIndex: 10 + index,
+    "--stack-scale": scaleOffset,
+    "--stack-rotate": `${index % 2 === 0 ? 0.15 : -0.15}deg`,
+  } as CSSProperties;
 
   return (
-    <div
-      className="sticky z-10"
-      style={{ top: stickyTop, zIndex: 10 + index }}
-    >
+    <div className="stack-card z-10" style={stackStyle}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-[-0.65rem] top-3 rounded-[30px] border border-sand-100/15 bg-[#d9cba9]/[0.08] shadow-xl"
+        className="stack-card-decor pointer-events-none absolute inset-x-4 bottom-[-0.65rem] top-3 hidden rounded-[30px] border border-sand-100/15 bg-[#d9cba9]/[0.08] shadow-xl md:block"
         style={{ transform: `rotate(${index % 2 === 0 ? 1 : -1}deg)` }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-2 bottom-[-0.35rem] top-1.5 rounded-[29px] border border-white/10 bg-night-800/90"
+        className="stack-card-decor pointer-events-none absolute inset-x-2 bottom-[-0.35rem] top-1.5 hidden rounded-[29px] border border-white/10 bg-night-800/90 md:block"
         style={{ transform: `rotate(${index % 2 === 0 ? -0.5 : 0.5}deg)` }}
       />
       <div
         ref={ref}
         id={`stack-${card.id}`}
-        className="group relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.09] bg-night-900/95 transition-shadow duration-700"
+        className="stack-card-inner group relative z-10 mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.09] bg-night-900/95 transition-shadow duration-700"
         style={{
           borderRadius,
-          transform: `scale(${scaleOffset}) rotate(${index % 2 === 0 ? 0.15 : -0.15}deg)`,
           boxShadow:
             "0 -2px 0 rgba(245,238,221,0.04), 0 40px 100px rgba(0,0,0,0.55)",
         }}
@@ -253,7 +257,7 @@ function StickyCard({
         />
 
         {/* ── content ── */}
-        <div         className="relative grid gap-4 px-4 py-6 sm:gap-5 sm:px-6 sm:py-8 md:min-h-[460px] md:grid-cols-[1.15fr_1fr] md:gap-8 md:px-8 md:py-10 lg:min-h-[520px] lg:gap-10 lg:px-12 lg:py-12">
+        <div         className="relative grid gap-3 px-4 py-5 sm:gap-5 sm:px-6 sm:py-8 md:min-h-[460px] md:grid-cols-[1.15fr_1fr] md:gap-8 md:px-8 md:py-10 lg:min-h-[520px] lg:gap-10 lg:px-12 lg:py-12">
           {/* map overview */}
           <div className="order-2 flex flex-col justify-center md:order-1">
             {/* tag pills */}
@@ -316,15 +320,12 @@ function StickyCard({
           {/* map preview and facts */}
           <div className="order-1 flex flex-col justify-center gap-4 md:order-2">
             <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#f4f0e8] p-2 shadow-[0_18px_45px_rgba(0,0,0,0.32)]">
-              <img
-                src={card.bgImage}
+              <MapImage
+                base={card.bgImage}
                 alt={`${t("معاينة")} ${localizedCard.title}`}
+                sizes="(min-width: 768px) 46vw, 92vw"
                 className="block aspect-[16/9] w-full rounded-xl object-contain"
-                loading="lazy"
-                decoding="async"
-                draggable={false}
               />
-              <ShapefileWatermark />
             </div>
             <div className="grid grid-cols-2 gap-3">
               {localizedCard.stats.map((s, si) => (
@@ -395,7 +396,7 @@ function MapPaperStack({ onActiveChange }: { onActiveChange: (index: number) => 
   return (
     <div
       data-map-paper-stack="true"
-      className="relative flex flex-col gap-8 pb-20 pt-6 sm:gap-10 sm:pb-28 sm:pt-8 md:gap-16 md:pb-40"
+      className="relative flex flex-col gap-4 pb-12 pt-4 sm:gap-8 sm:pb-24 sm:pt-6 md:gap-16 md:pb-40 md:pt-8"
     >
       {CARDS.map((card, index) => (
         <StickyCard
@@ -433,9 +434,9 @@ export default function StackedMaps() {
             desc={`${CARDS.length} خرائط أساسية مرتّبة كأوراق متراكبة — من نطاق الدراسة والمعايير إلى خريطة الملاءمة النهائية.`}
           />
 
-          {/* scroll hint */}
+          {/* scroll hint - the pinning effect it describes only exists from md up */}
           <Reveal delay={0.3}>
-            <div className="flex justify-center">
+            <div className="hidden justify-center md:flex">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-[12px] font-semibold text-sand-400 backdrop-blur-md">
                 <ChevronDown className="h-4 w-4 animate-bounce text-solar-400" />
                 {t("مرّر للأسفل لتقليب الخرائط المتراكبة")}
@@ -459,7 +460,7 @@ export default function StackedMaps() {
           {[
             { icon: Layers,      label: "خرائط أساسية",   value: String(CARDS.length), color: "#3b82f6" },
             { icon: BarChart3,   label: "مقياس الملاءمة",   value: "1–5", color: "#fbbf24" },
-            { icon: Crosshair,   label: "مواقع مرشّحة",     value: "6",  color: "#34d399" },
+            { icon: Crosshair,   label: "مواقع مرشّحة",     value: String(CANDIDATE_SITE_COUNT), color: "#34d399" },
             { icon: ShieldCheck, label: "اتساق AHP",        value: "CR < 0.10", color: "#a78bfa" },
           ].map((s) => (
             <div key={s.label} className="flex items-center gap-3">

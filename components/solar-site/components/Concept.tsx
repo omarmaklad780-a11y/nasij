@@ -63,7 +63,7 @@ export default function Concept() {
               </blockquote>
 
               <div className="flex flex-wrap items-center gap-2.5">
-                {["مُعايير جغرافية", "أوزان نسبية AHP", "خرائط قرار"].map((tag) => (
+                {["معايير جغرافية", "أوزان نسبية AHP", "خرائط قرار"].map((tag) => (
                   <span
                     key={tag}
                     className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[12px] font-semibold text-sand-300"
